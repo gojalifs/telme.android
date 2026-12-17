@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "simpan"
 include(":app")
+include(":core:designsystem")
