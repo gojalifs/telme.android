@@ -1,6 +1,6 @@
 # Plan Implementasi Design System — Telme Android
 
-Status: Phase 0–2 selesai
+Status: Phase 0–4 selesai
 Sumber desain: Stitch project `projects/12907798403550808431` ("Telme"), design system `assets/canvas_node_node_299274127993336509` — **"simpan! — Liquid Glass Design System"**.
 
 ## 1. Konteks
@@ -66,14 +66,16 @@ core/designsystem/src/main/java/com/hahsoft/simpan/core/designsystem/
 │   ├── TypographyTokens.kt     # font family, size, weight, line-height, tracking
 │   ├── SpacingTokens.kt
 │   ├── ShapeTokens.kt
-│   └── MotionTokens.kt
+│   ├── MotionTokens.kt
+│   └── GlassTokens.kt
 ├── theme/
 │   ├── SimpanTheme.kt          # composable + object accessor
 │   ├── SimpanColors.kt         # extended colors + CompositionLocal
 │   ├── SimpanTypography.kt
 │   ├── SimpanSpacing.kt
 │   ├── SimpanShapes.kt
-│   └── SimpanMotion.kt
+│   ├── SimpanMotion.kt
+│   └── SimpanGlass.kt
 ├── primitive/
 │   ├── GradientCanvas.kt
 │   ├── GlassSurface.kt
@@ -262,15 +264,15 @@ Motion:
 - [x] Acceptance: compile, unit test mapping token + kontras AA.
 
 ### Phase 3 — Theme
-- `SimpanTheme`, extended colors/typography/spacing/shapes/motion.
-- Bridge ke `MaterialTheme`, matikan dynamic color.
-- Preview light/dark.
-- Ganti `Theme.kt` lama; hapus warna ungu template.
-- Acceptance: aplikasi berjalan dengan background dan tipografi baru.
+- [x] `SimpanTheme`, extended colors/typography/spacing/shapes/motion.
+- [x] Bridge ke `MaterialTheme`, matikan dynamic color.
+- [x] Preview light/dark.
+- [x] Ganti `Theme.kt` lama; hapus warna ungu template.
+- [x] Acceptance: aplikasi berjalan dengan background dan tipografi baru.
 
 ### Phase 4 — Primitive
-- `GradientCanvas`, `GlassSurface` (v1), `HairlineBorder`.
-- Acceptance: demo screen kecil memvalidasi visual glass dan gradient.
+- [x] `GradientCanvas`, `GlassSurface` (v1), `HairlineBorder`.
+- [x] Acceptance: demo screen kecil memvalidasi visual glass dan gradient.
 
 ### Phase 5 — Komponen
 - Button → Badge → Card → Input → Typography wrappers.
@@ -312,4 +314,4 @@ Motion:
 
 ## 10. Langkah berikutnya
 
-Mulai Phase 1: scaffolding modul `:core:designsystem`, update version catalog, dan hubungkan `:app` ke modul tersebut.
+Lanjut Phase 5: implement komponen Button → Badge → Card → Input → Typography wrappers, masing-masing dengan preview light/dark, disabled state, dan UI test semantics.

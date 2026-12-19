@@ -14,7 +14,7 @@ data class TextStyleTokens(
 )
 
 @Immutable
-data class SimpanTypography(
+data class SimpanTypographyScale(
     val displayLarge: TextStyleTokens,
     val displayMedium: TextStyleTokens,
     val headlineLarge: TextStyleTokens,
@@ -28,7 +28,7 @@ data class SimpanTypography(
 )
 
 object SimpanTypographyTokens {
-    val default = SimpanTypography(
+    val default = SimpanTypographyScale(
         displayLarge = TextStyleTokens(
             fontFamilyRes = R.font.alata_regular,
             fontSizeSp = 36,
