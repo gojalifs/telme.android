@@ -1,6 +1,6 @@
 # Plan Implementasi Design System — Telme Android
 
-Status: draft
+Status: Phase 0–2 selesai
 Sumber desain: Stitch project `projects/12907798403550808431` ("Telme"), design system `assets/canvas_node_node_299274127993336509` — **"simpan! — Liquid Glass Design System"**.
 
 ## 1. Konteks
@@ -250,14 +250,16 @@ Motion:
 - [x] DI ditunda.
 
 ### Phase 1 — Scaffolding
-- Buat modul `:core:designsystem`.
-- Tambah dependency ke version catalog: Compose foundation, material3, ui-tooling, material-icons-extended, lifecycle, testing.
-- `:app` depends on `:core:designsystem`.
-- Acceptance: build green, belum ada perubahan visual.
+- [x] Buat modul `:core:designsystem`.
+- [x] Tambah dependency ke version catalog: Compose foundation, material3, ui-tooling, material-icons-extended, lifecycle, testing.
+- [x] `:app` depends on `:core:designsystem`.
+- [x] Acceptance: build green, belum ada perubahan visual.
 
 ### Phase 2 — Token
-- Implement `ColorTokens`, `TypographyTokens`, `SpacingTokens`, `ShapeTokens`, `MotionTokens`.
-- Acceptance: compile, unit test mapping token.
+- [x] Implement `ColorTokens`, `TypographyTokens`, `SpacingTokens`, `ShapeTokens`, `MotionTokens`.
+- [x] Nilai token diselaraskan dengan `designMd` Stitch (warna, tipografi + letter-spacing, shape `full` 9999dp, motion easing).
+- [x] Font dibundel di `res/font` (Alata, Instrument Sans, Red Hat Mono) + lisensi OFL di `assets/licenses`.
+- [x] Acceptance: compile, unit test mapping token + kontras AA.
 
 ### Phase 3 — Theme
 - `SimpanTheme`, extended colors/typography/spacing/shapes/motion.

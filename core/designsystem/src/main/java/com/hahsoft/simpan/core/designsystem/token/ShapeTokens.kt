@@ -16,23 +16,13 @@ data class SimpanShapes(
 )
 
 object SimpanShapeTokens {
-    val light = SimpanShapes(
+    val default = SimpanShapes(
         sm = 6.dp,
         default = 10.dp,
         md = 12.dp,
         lg = 16.dp,
         xl = 20.dp,
         twoXl = 24.dp,
-        full = Dp(Float.POSITIVE_INFINITY),
-    )
-
-    val dark = SimpanShapes(
-        sm = 6.dp,
-        default = 10.dp,
-        md = 12.dp,
-        lg = 16.dp,
-        xl = 20.dp,
-        twoXl = 24.dp,
-        full = Dp(Float.POSITIVE_INFINITY),
+        full = 9999.dp,
     )
 }
