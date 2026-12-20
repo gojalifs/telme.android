@@ -27,8 +27,12 @@ import com.hahsoft.simpan.core.designsystem.token.SimpanMotion
 import com.hahsoft.simpan.core.designsystem.token.SimpanMotionTokens
 import com.hahsoft.simpan.core.designsystem.token.SimpanShapeTokens
 import com.hahsoft.simpan.core.designsystem.token.SimpanShapes
+import com.hahsoft.simpan.core.designsystem.token.SimpanSizes
+import com.hahsoft.simpan.core.designsystem.token.SimpanSizesTokens
 import com.hahsoft.simpan.core.designsystem.token.SimpanSpacing
 import com.hahsoft.simpan.core.designsystem.token.SimpanSpacingTokens
+import com.hahsoft.simpan.core.designsystem.token.SimpanState
+import com.hahsoft.simpan.core.designsystem.token.SimpanStateTokens
 import com.hahsoft.simpan.core.designsystem.token.SimpanTypographyTokens
 
 @Composable
@@ -42,6 +46,8 @@ fun SimpanTheme(
     val shapes = SimpanShapeTokens.default
     val motion = SimpanMotionTokens.default
     val glass = SimpanGlassTokens.default
+    val sizes = SimpanSizesTokens.default
+    val state = SimpanStateTokens.default
 
     CompositionLocalProvider(
         LocalSimpanColors provides colors,
@@ -50,6 +56,8 @@ fun SimpanTheme(
         LocalSimpanShapes provides shapes,
         LocalSimpanMotion provides motion,
         LocalSimpanGlass provides glass,
+        LocalSimpanSizes provides sizes,
+        LocalSimpanState provides state,
     ) {
         MaterialTheme(
             colorScheme = colors.toColorScheme(darkTheme),
@@ -78,6 +86,12 @@ object SimpanTheme {
 
     val glass: SimpanGlass
         @Composable @ReadOnlyComposable get() = LocalSimpanGlass.current
+
+    val sizes: SimpanSizes
+        @Composable @ReadOnlyComposable get() = LocalSimpanSizes.current
+
+    val state: SimpanState
+        @Composable @ReadOnlyComposable get() = LocalSimpanState.current
 }
 
 private fun SimpanColors.toColorScheme(darkTheme: Boolean): ColorScheme {

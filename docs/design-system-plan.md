@@ -1,6 +1,6 @@
 # Plan Implementasi Design System — Telme Android
 
-Status: Phase 0–4 selesai
+Status: Phase 0–5 selesai
 Sumber desain: Stitch project `projects/12907798403550808431` ("Telme"), design system `assets/canvas_node_node_299274127993336509` — **"simpan! — Liquid Glass Design System"**.
 
 ## 1. Konteks
@@ -67,7 +67,9 @@ core/designsystem/src/main/java/com/hahsoft/simpan/core/designsystem/
 │   ├── SpacingTokens.kt
 │   ├── ShapeTokens.kt
 │   ├── MotionTokens.kt
-│   └── GlassTokens.kt
+│   ├── GlassTokens.kt
+│   ├── SizesTokens.kt
+│   └── StateTokens.kt
 ├── theme/
 │   ├── SimpanTheme.kt          # composable + object accessor
 │   ├── SimpanColors.kt         # extended colors + CompositionLocal
@@ -75,7 +77,9 @@ core/designsystem/src/main/java/com/hahsoft/simpan/core/designsystem/
 │   ├── SimpanSpacing.kt
 │   ├── SimpanShapes.kt
 │   ├── SimpanMotion.kt
-│   └── SimpanGlass.kt
+│   ├── SimpanGlass.kt
+│   ├── SimpanSizes.kt
+│   └── SimpanState.kt
 ├── primitive/
 │   ├── GradientCanvas.kt
 │   ├── GlassSurface.kt
@@ -275,9 +279,9 @@ Motion:
 - [x] Acceptance: demo screen kecil memvalidasi visual glass dan gradient.
 
 ### Phase 5 — Komponen
-- Button → Badge → Card → Input → Typography wrappers.
-- Setiap komponen: preview light/dark, disabled state, UI test semantics.
-- Acceptance: komponen cocok dengan HTML sticker sheet Stitch; test hijau.
+- [x] Button → Badge → Card → Input → Typography wrappers.
+- [x] Setiap komponen: preview light/dark, disabled state, UI test semantics.
+- [x] Acceptance: komponen cocok dengan HTML sticker sheet Stitch; test hijau (Robolectric + Compose UI test).
 
 ### Phase 6 — Adopsi
 - `MainActivity` memakai `SimpanTheme` baru dan `GradientCanvas`.
@@ -314,4 +318,4 @@ Motion:
 
 ## 10. Langkah berikutnya
 
-Lanjut Phase 5: implement komponen Button → Badge → Card → Input → Typography wrappers, masing-masing dengan preview light/dark, disabled state, dan UI test semantics.
+Lanjut Phase 6: adopsi design system di `MainActivity` dan buat skeleton layar chat memakai komponen (top bar glass, bubble, bottom input pill).
