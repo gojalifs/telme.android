@@ -1,6 +1,6 @@
 # Plan Implementasi Design System — Telme Android
 
-Status: Phase 0–5 selesai
+Status: Phase 0–7 selesai
 Sumber desain: Stitch project `projects/12907798403550808431` ("Telme"), design system `assets/canvas_node_node_299274127993336509` — **"simpan! — Liquid Glass Design System"**.
 
 ## 1. Konteks
@@ -284,25 +284,27 @@ Motion:
 - [x] Acceptance: komponen cocok dengan HTML sticker sheet Stitch; test hijau (Robolectric + Compose UI test).
 
 ### Phase 6 — Adopsi
-- `MainActivity` memakai `SimpanTheme` baru dan `GradientCanvas`.
-- Buat skeleton layar chat memakai komponen: top bar glass, bubble, bottom input pill.
-- Hapus `colors.xml`/`themes.xml` template yang tidak terpakai.
-- Acceptance: layar pertama konsisten dengan design system.
+- [x] `MainActivity` memakai `SimpanTheme` baru dan `GradientCanvas` (lewat `ChatRoute`).
+- [x] Buat skeleton layar chat memakai komponen: top bar glass, bubble, bottom input pill.
+- [x] Hapus `colors.xml` template; `themes.xml` tetap minimal karena masih dirujuk manifest.
+- [x] Acceptance: layar pertama konsisten dengan design system.
 
 ### Phase 7 — Hardening
-- ktlint + detekt + Android Lint.
-- Screenshot test (Roborazzi/Paparazzi) light/dark/RTL/font-scale.
-- Cek performa blur; batasi hanya elemen floating.
-- Dokumentasi katalog komponen.
-- Acceptance: CI menjalankan lint, unit test, dan screenshot test.
+- [x] ktlint + detekt + Android Lint.
+- [x] Screenshot test (Roborazzi + Robolectric) light/dark/RTL/font-scale.
+- [x] Cek performa blur; batasi hanya elemen floating (v1 tanpa blur; `Floating` hanya top bar/input/sheet).
+- [x] Dokumentasi katalog komponen (`docs/component-catalog.md`).
+- [x] CI menjalankan lint, unit test, dan screenshot test (`.github/workflows/ci.yml`).
+- [x] Acceptance: CI menjalankan lint, unit test, dan screenshot test.
 
 ## 8. Testing dan quality gates
 
 - Unit test: mapping token, kontras warna minimal 4.5:1 untuk teks normal.
 - Compose UI test: enabled/disabled, klik, semantics role, content description.
-- Screenshot test: semua komponen light/dark; regresi visual terdeteksi di CI.
+- Screenshot test: semua komponen light/dark + RTL + font scale via Roborazzi (golden di `core/designsystem/src/test/screenshots/`).
+- Kualitas kode: ktlint (format), detekt (kompleksitas/naming), Android Lint.
 - Architecture test opsional (Konsist): larang `Color(0x` di luar `token/`, larang import warna mentah di `:feature:*`.
-- CI: `assembleDebug`, `test`, `lint`, `detekt`, screenshot test.
+- CI: `ktlintCheck`, `detekt`, `lintDebug`, `assembleDebug`, unit test, dan `verifyRoborazziDebug`.
 
 ## 9. Risiko dan mitigasi
 
@@ -318,4 +320,4 @@ Motion:
 
 ## 10. Langkah berikutnya
 
-Lanjut Phase 6: adopsi design system di `MainActivity` dan buat skeleton layar chat memakai komponen (top bar glass, bubble, bottom input pill).
+Roadmap design system Phase 0–7 selesai. Berikutnya: mulai fitur pertama (mis. `:feature:chat`), wiring DI (Hilt), dan tambahkan architecture test saat feature module mulai bertambah.

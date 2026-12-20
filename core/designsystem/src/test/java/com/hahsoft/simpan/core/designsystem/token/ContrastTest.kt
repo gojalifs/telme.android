@@ -2,9 +2,9 @@ package com.hahsoft.simpan.core.designsystem.token
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import kotlin.math.pow
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.math.pow
 
 class ContrastTest {
     @Test
@@ -18,22 +18,23 @@ class ContrastTest {
     }
 
     private fun assertContrastPairs(colors: SimpanColors) {
-        val pairs = listOf(
-            "onPrimary/primary" to (colors.onPrimary to colors.primary),
-            "onBackground/background" to (colors.onBackground to colors.background),
-            "onSurface/surface" to (colors.onSurface to colors.surface),
-            "onSurfaceVariant/surface" to (colors.onSurfaceVariant to colors.surface),
-            "onSurfaceVariant/surfaceVariant" to (colors.onSurfaceVariant to colors.surfaceVariant),
-            "onPrimaryContainer/primaryContainer" to (colors.onPrimaryContainer to colors.primaryContainer),
-            "onSecondary/secondary" to (colors.onSecondary to colors.secondary),
-            "onError/error" to (colors.onError to colors.error),
-            "onErrorSoft/errorSoft" to (colors.onErrorSoft to colors.errorSoft),
-            "onInfo/info" to (colors.onInfo to colors.info),
-            "onSuccess/success" to (colors.onSuccess to colors.success),
-            "onWarning/warning" to (colors.onWarning to colors.warning),
-            "onOutgoingBubble/outgoingBubble" to (colors.onOutgoingBubble to colors.outgoingBubble),
-            "onIncomingBubble/incomingBubble" to (colors.onIncomingBubble to colors.incomingBubble),
-        )
+        val pairs =
+            listOf(
+                "onPrimary/primary" to (colors.onPrimary to colors.primary),
+                "onBackground/background" to (colors.onBackground to colors.background),
+                "onSurface/surface" to (colors.onSurface to colors.surface),
+                "onSurfaceVariant/surface" to (colors.onSurfaceVariant to colors.surface),
+                "onSurfaceVariant/surfaceVariant" to (colors.onSurfaceVariant to colors.surfaceVariant),
+                "onPrimaryContainer/primaryContainer" to (colors.onPrimaryContainer to colors.primaryContainer),
+                "onSecondary/secondary" to (colors.onSecondary to colors.secondary),
+                "onError/error" to (colors.onError to colors.error),
+                "onErrorSoft/errorSoft" to (colors.onErrorSoft to colors.errorSoft),
+                "onInfo/info" to (colors.onInfo to colors.info),
+                "onSuccess/success" to (colors.onSuccess to colors.success),
+                "onWarning/warning" to (colors.onWarning to colors.warning),
+                "onOutgoingBubble/outgoingBubble" to (colors.onOutgoingBubble to colors.outgoingBubble),
+                "onIncomingBubble/incomingBubble" to (colors.onIncomingBubble to colors.incomingBubble),
+            )
 
         pairs.forEach { (name, pair) ->
             val ratio = contrastRatio(pair.first, pair.second)
@@ -41,7 +42,10 @@ class ContrastTest {
         }
     }
 
-    private fun contrastRatio(foreground: Color, background: Color): Float {
+    private fun contrastRatio(
+        foreground: Color,
+        background: Color,
+    ): Float {
         val fg = relativeLuminance(foreground)
         val bg = relativeLuminance(background)
         val lighter = maxOf(fg, bg)

@@ -19,9 +19,10 @@ internal fun SimpanPreviewSurface(
 ) {
     GradientCanvas(modifier = modifier.fillMaxSize()) {
         Column(
-            modifier = Modifier
-                .verticalScroll(rememberScrollState())
-                .padding(SimpanTheme.spacing.pageMargin),
+            modifier =
+                Modifier
+                    .verticalScroll(rememberScrollState())
+                    .padding(SimpanTheme.spacing.pageMargin),
             verticalArrangement = Arrangement.spacedBy(SimpanTheme.spacing.lg),
             content = content,
         )
@@ -29,7 +30,7 @@ internal fun SimpanPreviewSurface(
 }
 
 object PreviewData {
-    const val PrimaryAction = "Simpan ke Galeri"
-    const val SecondaryAction = "Paste Link"
-    const val UrlPlaceholder = "Tempel tautan TikTok, X, atau IG..."
+    const val PRIMARY_ACTION = "Simpan ke Galeri"
+    const val SECONDARY_ACTION = "Paste Link"
+    const val URL_PLACEHOLDER = "Tempel tautan TikTok, X, atau IG..."
 }

@@ -17,12 +17,13 @@ data class SimpanMotion(
 object SimpanMotionTokens {
     private val easeOut = CubicBezierEasing(0f, 0f, 0.58f, 1f)
 
-    val default = SimpanMotion(
-        stateChangeMs = 120,
-        stateChangeEasing = easeOut,
-        surfaceEnterMs = 220,
-        surfaceEnterEasing = CubicBezierEasing(0.2f, 0f, 0f, 1f),
-        surfaceExitMs = 150,
-        surfaceExitEasing = CubicBezierEasing(0.3f, 0f, 1f, 1f),
-    )
+    val default =
+        SimpanMotion(
+            stateChangeMs = 120,
+            stateChangeEasing = easeOut,
+            surfaceEnterMs = 220,
+            surfaceEnterEasing = CubicBezierEasing(0.2f, 0f, 0f, 1f),
+            surfaceExitMs = 150,
+            surfaceExitEasing = CubicBezierEasing(0.3f, 0f, 1f, 1f),
+        )
 }

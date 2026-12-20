@@ -20,6 +20,7 @@ class SizesStateTokensTest {
         assertEquals(10.dp, sizes.badgeDot)
         assertEquals(192.dp, sizes.cardInteractiveWidth)
         assertEquals(112.dp, sizes.cardInteractiveMediaHeight)
+        assertEquals(280.dp, sizes.bubbleMaxWidth)
         assertEquals(2.dp, sizes.smallElevation)
     }
 

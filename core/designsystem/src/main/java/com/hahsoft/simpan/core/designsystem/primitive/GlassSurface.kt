@@ -25,26 +25,29 @@ fun GlassSurface(
 ) {
     val colors = SimpanTheme.colors
     val glass = SimpanTheme.glass
-    val containerAlpha = when (level) {
-        GlassLevel.Subtle -> glass.subtleContainerAlpha
-        GlassLevel.Floating -> glass.floatingContainerAlpha
-    }
-    val shadowModifier = if (level == GlassLevel.Floating) {
-        Modifier.shadow(elevation = glass.floatingElevation, shape = shape, clip = false)
-    } else {
-        Modifier
-    }
+    val containerAlpha =
+        when (level) {
+            GlassLevel.Subtle -> glass.subtleContainerAlpha
+            GlassLevel.Floating -> glass.floatingContainerAlpha
+        }
+    val shadowModifier =
+        if (level == GlassLevel.Floating) {
+            Modifier.shadow(elevation = glass.floatingElevation, shape = shape, clip = false)
+        } else {
+            Modifier
+        }
 
     Box(
-        modifier = modifier
-            .then(shadowModifier)
-            .clip(shape)
-            .background(colors.surface.copy(alpha = containerAlpha))
-            .background(colors.background.copy(alpha = glass.scrimAlpha))
-            .hairlineBorder(
-                color = colors.outline.copy(alpha = glass.borderAlpha),
-                shape = shape,
-            ),
+        modifier =
+            modifier
+                .then(shadowModifier)
+                .clip(shape)
+                .background(colors.surface.copy(alpha = containerAlpha))
+                .background(colors.background.copy(alpha = glass.scrimAlpha))
+                .hairlineBorder(
+                    color = colors.outline.copy(alpha = glass.borderAlpha),
+                    shape = shape,
+                ),
         content = content,
     )
 }

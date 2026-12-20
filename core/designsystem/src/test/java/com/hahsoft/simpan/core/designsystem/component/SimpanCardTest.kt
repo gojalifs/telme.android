@@ -51,7 +51,8 @@ class SimpanCardTest {
             }
         }
 
-        composeTestRule.onNodeWithText("TikTok Clip")
+        composeTestRule
+            .onNodeWithText("TikTok Clip")
             .assertIsDisplayed()
             .assertHasClickAction()
             .performClick()
@@ -72,7 +73,8 @@ class SimpanCardTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Disabled Clip")
+        composeTestRule
+            .onNodeWithText("Disabled Clip")
             .assertIsDisplayed()
             .assertIsNotEnabled()
     }

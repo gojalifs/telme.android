@@ -26,10 +26,11 @@ import com.hahsoft.simpan.core.designsystem.theme.SimpanTheme
 fun PrimitiveDemo(modifier: Modifier = Modifier) {
     GradientCanvas(modifier = modifier) {
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .safeDrawingPadding()
-                .padding(SimpanTheme.spacing.pageMargin),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .safeDrawingPadding()
+                    .padding(SimpanTheme.spacing.pageMargin),
             verticalArrangement = Arrangement.spacedBy(SimpanTheme.spacing.lg),
         ) {
             Text(
@@ -64,17 +65,19 @@ fun PrimitiveDemo(modifier: Modifier = Modifier) {
                 shape = RoundedCornerShape(SimpanTheme.shapes.twoXl),
             ) {
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(SimpanTheme.spacing.lg),
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(SimpanTheme.spacing.lg),
                     horizontalArrangement = Arrangement.spacedBy(SimpanTheme.spacing.md),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Box(
-                        modifier = Modifier
-                            .size(SimpanTheme.spacing.section)
-                            .clip(CircleShape)
-                            .background(SimpanTheme.colors.primary),
+                        modifier =
+                            Modifier
+                                .size(SimpanTheme.spacing.section)
+                                .clip(CircleShape)
+                                .background(SimpanTheme.colors.primary),
                     )
                     Column(
                         verticalArrangement = Arrangement.spacedBy(SimpanTheme.spacing.gutterXs),

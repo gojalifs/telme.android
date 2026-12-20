@@ -16,21 +16,24 @@ data class SimpanSizes(
     val badgeDot: Dp,
     val cardInteractiveWidth: Dp,
     val cardInteractiveMediaHeight: Dp,
+    val bubbleMaxWidth: Dp,
     val smallElevation: Dp,
 )
 
 object SimpanSizesTokens {
-    val default = SimpanSizes(
-        minTouchTarget = 48.dp,
-        iconButton = 40.dp,
-        iconSmall = 14.dp,
-        iconMedium = 18.dp,
-        iconLarge = 20.dp,
-        badgeMinWidth = 22.dp,
-        badgeHeight = 22.dp,
-        badgeDot = 10.dp,
-        cardInteractiveWidth = 192.dp,
-        cardInteractiveMediaHeight = 112.dp,
-        smallElevation = 2.dp,
-    )
+    val default =
+        SimpanSizes(
+            minTouchTarget = 48.dp,
+            iconButton = 40.dp,
+            iconSmall = 14.dp,
+            iconMedium = 18.dp,
+            iconLarge = 20.dp,
+            badgeMinWidth = 22.dp,
+            badgeHeight = 22.dp,
+            badgeDot = 10.dp,
+            cardInteractiveWidth = 192.dp,
+            cardInteractiveMediaHeight = 112.dp,
+            bubbleMaxWidth = 280.dp,
+            smallElevation = 2.dp,
+        )
 }

@@ -37,7 +37,8 @@ class SimpanButtonTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Simpan ke Galeri")
+        composeTestRule
+            .onNodeWithText("Simpan ke Galeri")
             .assertIsDisplayed()
             .assertHasClickAction()
             .performClick()
@@ -58,7 +59,8 @@ class SimpanButtonTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Mengunduh...")
+        composeTestRule
+            .onNodeWithText("Mengunduh...")
             .assertIsDisplayed()
             .assertIsNotEnabled()
 
@@ -78,7 +80,8 @@ class SimpanButtonTest {
             }
         }
 
-        composeTestRule.onNodeWithContentDescription("Buka All Media")
+        composeTestRule
+            .onNodeWithContentDescription("Buka All Media")
             .assertIsDisplayed()
             .assertHasClickAction()
             .performClick()

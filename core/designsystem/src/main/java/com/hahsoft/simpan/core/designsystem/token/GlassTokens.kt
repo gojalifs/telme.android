@@ -14,11 +14,12 @@ data class SimpanGlass(
 )
 
 object SimpanGlassTokens {
-    val default = SimpanGlass(
-        subtleContainerAlpha = 0.60f,
-        floatingContainerAlpha = 0.76f,
-        borderAlpha = 0.90f,
-        scrimAlpha = 0.05f,
-        floatingElevation = 8.dp,
-    )
+    val default =
+        SimpanGlass(
+            subtleContainerAlpha = 0.60f,
+            floatingContainerAlpha = 0.76f,
+            borderAlpha = 0.90f,
+            scrimAlpha = 0.05f,
+            floatingElevation = 8.dp,
+        )
 }

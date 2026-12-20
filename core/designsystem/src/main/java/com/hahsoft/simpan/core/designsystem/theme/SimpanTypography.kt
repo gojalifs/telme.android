@@ -28,68 +28,78 @@ data class SimpanTypography(
     val monoSmall: TextStyle,
 )
 
-private val AlataFamily = FontFamily(
-    Font(R.font.alata_regular, FontWeight.Normal),
-)
+private val AlataFamily =
+    FontFamily(
+        Font(R.font.alata_regular, FontWeight.Normal),
+    )
 
-private val InstrumentSansFamily = FontFamily(
-    Font(R.font.instrument_sans_regular, FontWeight.Normal),
-    Font(R.font.instrument_sans_semibold, FontWeight.SemiBold),
-)
+private val InstrumentSansFamily =
+    FontFamily(
+        Font(R.font.instrument_sans_regular, FontWeight.Normal),
+        Font(R.font.instrument_sans_semibold, FontWeight.SemiBold),
+    )
 
-private val RedHatMonoFamily = FontFamily(
-    Font(R.font.red_hat_mono_medium, FontWeight.Medium),
-)
+private val RedHatMonoFamily =
+    FontFamily(
+        Font(R.font.red_hat_mono_medium, FontWeight.Medium),
+    )
 
-internal val LocalSimpanTypography = staticCompositionLocalOf {
-    SimpanTypographyTokens.default.toSimpanTypography()
-}
+internal val LocalSimpanTypography =
+    staticCompositionLocalOf {
+        SimpanTypographyTokens.default.toSimpanTypography()
+    }
 
-internal fun SimpanTypographyScale.toSimpanTypography(): SimpanTypography = SimpanTypography(
-    displayLarge = displayLarge.toTextStyle(),
-    displayMedium = displayMedium.toTextStyle(),
-    headlineLarge = headlineLarge.toTextStyle(),
-    headlineMedium = headlineMedium.toTextStyle(),
-    titleMedium = titleMedium.toTextStyle(),
-    bodyLarge = bodyLarge.toTextStyle(),
-    bodyMedium = bodyMedium.toTextStyle(),
-    labelLarge = labelLarge.toTextStyle(),
-    labelSmall = labelSmall.toTextStyle(),
-    monoSmall = monoSmall.toTextStyle(),
-)
+internal fun SimpanTypographyScale.toSimpanTypography(): SimpanTypography =
+    SimpanTypography(
+        displayLarge = displayLarge.toTextStyle(),
+        displayMedium = displayMedium.toTextStyle(),
+        headlineLarge = headlineLarge.toTextStyle(),
+        headlineMedium = headlineMedium.toTextStyle(),
+        titleMedium = titleMedium.toTextStyle(),
+        bodyLarge = bodyLarge.toTextStyle(),
+        bodyMedium = bodyMedium.toTextStyle(),
+        labelLarge = labelLarge.toTextStyle(),
+        labelSmall = labelSmall.toTextStyle(),
+        monoSmall = monoSmall.toTextStyle(),
+    )
 
-internal fun SimpanTypography.toMaterialTypography(): Typography = Typography(
-    displayLarge = displayLarge,
-    displayMedium = displayMedium,
-    displaySmall = displayMedium,
-    headlineLarge = headlineLarge,
-    headlineMedium = headlineMedium,
-    headlineSmall = headlineMedium,
-    titleLarge = titleMedium,
-    titleMedium = titleMedium,
-    titleSmall = labelLarge,
-    bodyLarge = bodyLarge,
-    bodyMedium = bodyMedium,
-    bodySmall = bodyMedium,
-    labelLarge = labelLarge,
-    labelMedium = labelLarge,
-    labelSmall = labelSmall,
-)
+internal fun SimpanTypography.toMaterialTypography(): Typography =
+    Typography(
+        displayLarge = displayLarge,
+        displayMedium = displayMedium,
+        displaySmall = displayMedium,
+        headlineLarge = headlineLarge,
+        headlineMedium = headlineMedium,
+        headlineSmall = headlineMedium,
+        titleLarge = titleMedium,
+        titleMedium = titleMedium,
+        titleSmall = labelLarge,
+        bodyLarge = bodyLarge,
+        bodyMedium = bodyMedium,
+        bodySmall = bodyMedium,
+        labelLarge = labelLarge,
+        labelMedium = labelLarge,
+        labelSmall = labelSmall,
+    )
 
-private fun TextStyleTokens.toTextStyle(): TextStyle = TextStyle(
-    fontFamily = fontFamilyFor(fontFamilyRes),
-    fontSize = fontSizeSp.sp,
-    lineHeight = lineHeightSp.sp,
-    fontWeight = FontWeight(fontWeight),
-    letterSpacing = letterSpacingSp.sp,
-)
+private fun TextStyleTokens.toTextStyle(): TextStyle =
+    TextStyle(
+        fontFamily = fontFamilyFor(fontFamilyRes),
+        fontSize = fontSizeSp.sp,
+        lineHeight = lineHeightSp.sp,
+        fontWeight = FontWeight(fontWeight),
+        letterSpacing = letterSpacingSp.sp,
+    )
 
-private fun fontFamilyFor(@FontRes fontFamilyRes: Int): FontFamily = when (fontFamilyRes) {
-    R.font.alata_regular -> AlataFamily
-    R.font.instrument_sans_regular,
-    R.font.instrument_sans_semibold,
-    -> InstrumentSansFamily
+private fun fontFamilyFor(
+    @FontRes fontFamilyRes: Int,
+): FontFamily =
+    when (fontFamilyRes) {
+        R.font.alata_regular -> AlataFamily
+        R.font.instrument_sans_regular,
+        R.font.instrument_sans_semibold,
+        -> InstrumentSansFamily
 
-    R.font.red_hat_mono_medium -> RedHatMonoFamily
-    else -> FontFamily.Default
-}
+        R.font.red_hat_mono_medium -> RedHatMonoFamily
+        else -> FontFamily.Default
+    }

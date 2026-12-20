@@ -1,0 +1,23 @@
+complexity:
+  CyclomaticComplexMethod:
+    allowedComplexity: 25
+  LongMethod:
+    allowedLines: 120
+  LongParameterList:
+    allowedFunctionParameters: 10
+  TooManyFunctions:
+    allowedFunctionsPerFile: 20
+    allowedFunctionsPerClass: 15
+    allowedFunctionsPerInterface: 15
+    allowedFunctionsPerObject: 15
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated:
+      - Composable
+  MatchingDeclarationName:
+    active: false
+
+style:
+  MaxLineLength:
+    maxLineLength: 120

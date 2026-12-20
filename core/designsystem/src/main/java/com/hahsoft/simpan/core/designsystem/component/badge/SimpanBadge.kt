@@ -72,14 +72,14 @@ fun SimpanBadge(
     }
 
     Row(
-        modifier = modifier
-            .clip(RoundedCornerShape(SimpanTheme.shapes.full))
-            .background(containerColor)
-            .padding(
-                horizontal = SimpanTheme.spacing.md,
-                vertical = SimpanTheme.spacing.gutterXs,
-            )
-            .semantics(mergeDescendants = true) {},
+        modifier =
+            modifier
+                .clip(RoundedCornerShape(SimpanTheme.shapes.full))
+                .background(containerColor)
+                .padding(
+                    horizontal = SimpanTheme.spacing.md,
+                    vertical = SimpanTheme.spacing.gutterXs,
+                ).semantics(mergeDescendants = true) {},
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(SimpanTheme.spacing.gutterXs),
     ) {
@@ -109,13 +109,14 @@ fun SimpanNumericBadge(
 ) {
     val displayText = if (count > maxCount) "$maxCount+" else count.toString()
     Box(
-        modifier = modifier
-            .height(SimpanTheme.sizes.badgeHeight)
-            .widthIn(min = SimpanTheme.sizes.badgeMinWidth)
-            .clip(RoundedCornerShape(SimpanTheme.shapes.full))
-            .background(SimpanTheme.colors.primary)
-            .padding(horizontal = SimpanTheme.spacing.gutterXs)
-            .semantics(mergeDescendants = true) {},
+        modifier =
+            modifier
+                .height(SimpanTheme.sizes.badgeHeight)
+                .widthIn(min = SimpanTheme.sizes.badgeMinWidth)
+                .clip(RoundedCornerShape(SimpanTheme.shapes.full))
+                .background(SimpanTheme.colors.primary)
+                .padding(horizontal = SimpanTheme.spacing.gutterXs)
+                .semantics(mergeDescendants = true) {},
         contentAlignment = Alignment.Center,
     ) {
         SimpanText(
@@ -133,19 +134,20 @@ fun SimpanDotBadge(
     contentDescription: String? = null,
 ) {
     Box(
-        modifier = modifier
-            .size(SimpanTheme.sizes.badgeDot)
-            .clip(CircleShape)
-            .background(color)
-            .then(
-                if (contentDescription != null) {
-                    Modifier.semantics {
-                        this.contentDescription = contentDescription
-                    }
-                } else {
-                    Modifier
-                },
-            ),
+        modifier =
+            modifier
+                .size(SimpanTheme.sizes.badgeDot)
+                .clip(CircleShape)
+                .background(color)
+                .then(
+                    if (contentDescription != null) {
+                        Modifier.semantics {
+                            this.contentDescription = contentDescription
+                        }
+                    } else {
+                        Modifier
+                    },
+                ),
     )
 }
 

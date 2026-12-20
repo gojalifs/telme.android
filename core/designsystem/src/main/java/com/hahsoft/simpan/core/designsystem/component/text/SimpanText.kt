@@ -35,18 +35,19 @@ fun SimpanText(
     maxLines: Int = Int.MAX_VALUE,
 ) {
     val typography = SimpanTheme.typography
-    val textStyle = when (style) {
-        SimpanTextStyle.DisplayLarge -> typography.displayLarge
-        SimpanTextStyle.DisplayMedium -> typography.displayMedium
-        SimpanTextStyle.HeadlineLarge -> typography.headlineLarge
-        SimpanTextStyle.HeadlineMedium -> typography.headlineMedium
-        SimpanTextStyle.TitleMedium -> typography.titleMedium
-        SimpanTextStyle.BodyLarge -> typography.bodyLarge
-        SimpanTextStyle.BodyMedium -> typography.bodyMedium
-        SimpanTextStyle.LabelLarge -> typography.labelLarge
-        SimpanTextStyle.LabelSmall -> typography.labelSmall
-        SimpanTextStyle.MonoSmall -> typography.monoSmall
-    }
+    val textStyle =
+        when (style) {
+            SimpanTextStyle.DisplayLarge -> typography.displayLarge
+            SimpanTextStyle.DisplayMedium -> typography.displayMedium
+            SimpanTextStyle.HeadlineLarge -> typography.headlineLarge
+            SimpanTextStyle.HeadlineMedium -> typography.headlineMedium
+            SimpanTextStyle.TitleMedium -> typography.titleMedium
+            SimpanTextStyle.BodyLarge -> typography.bodyLarge
+            SimpanTextStyle.BodyMedium -> typography.bodyMedium
+            SimpanTextStyle.LabelLarge -> typography.labelLarge
+            SimpanTextStyle.LabelSmall -> typography.labelSmall
+            SimpanTextStyle.MonoSmall -> typography.monoSmall
+        }
 
     Text(
         text = text,

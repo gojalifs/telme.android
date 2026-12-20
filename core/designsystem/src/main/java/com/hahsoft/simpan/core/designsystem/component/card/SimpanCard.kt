@@ -55,36 +55,37 @@ fun SimpanCard(
 ) {
     val colors = SimpanTheme.colors
     val shape: Shape = RoundedCornerShape(SimpanTheme.shapes.xl)
-    val containerColor = when (tone) {
-        SimpanCardTone.Elevated -> colors.surface
-        SimpanCardTone.Action -> colors.incomingBubble
-    }
+    val containerColor =
+        when (tone) {
+            SimpanCardTone.Elevated -> colors.surface
+            SimpanCardTone.Action -> colors.incomingBubble
+        }
     val interactionSource = remember { MutableInteractionSource() }
-    val clickableModifier = if (onClick != null) {
-        Modifier.clickable(
-            interactionSource = interactionSource,
-            indication = LocalIndication.current,
-            role = Role.Button,
-            onClick = onClick,
-        )
-    } else {
-        Modifier
-    }
+    val clickableModifier =
+        if (onClick != null) {
+            Modifier.clickable(
+                interactionSource = interactionSource,
+                indication = LocalIndication.current,
+                role = Role.Button,
+                onClick = onClick,
+            )
+        } else {
+            Modifier
+        }
 
     Box(
-        modifier = modifier
-            .shadow(
-                elevation = SimpanTheme.sizes.smallElevation,
-                shape = shape,
-                clip = false,
-            )
-            .clip(shape)
-            .background(
-                containerColor.copy(alpha = SimpanTheme.glass.floatingContainerAlpha),
-            )
-            .hairlineBorder(color = colors.outline, shape = shape)
-            .then(clickableModifier)
-            .padding(SimpanTheme.spacing.lg),
+        modifier =
+            modifier
+                .shadow(
+                    elevation = SimpanTheme.sizes.smallElevation,
+                    shape = shape,
+                    clip = false,
+                ).clip(shape)
+                .background(
+                    containerColor.copy(alpha = SimpanTheme.glass.floatingContainerAlpha),
+                ).hairlineBorder(color = colors.outline, shape = shape)
+                .then(clickableModifier)
+                .padding(SimpanTheme.spacing.lg),
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(SimpanTheme.spacing.md),
@@ -109,35 +110,37 @@ fun SimpanInteractiveCard(
     val interactionSource = remember { MutableInteractionSource() }
     val hovered by interactionSource.collectIsHoveredAsState()
     val pressed by interactionSource.collectIsPressedAsState()
-    val borderColor = when {
-        !enabled -> colors.outline.copy(alpha = state.disabledAlpha)
-        hovered || pressed -> colors.primary
-        else -> colors.outline
-    }
+    val borderColor =
+        when {
+            !enabled -> colors.outline.copy(alpha = state.disabledAlpha)
+            hovered || pressed -> colors.primary
+            else -> colors.outline
+        }
 
     Column(
-        modifier = modifier
-            .width(SimpanTheme.sizes.cardInteractiveWidth)
-            .alpha(if (enabled) 1f else state.disabledAlpha)
-            .clip(shape)
-            .background(colors.surface.copy(alpha = SimpanTheme.glass.floatingContainerAlpha))
-            .hairlineBorder(color = borderColor, shape = shape)
-            .clickable(
-                interactionSource = interactionSource,
-                indication = LocalIndication.current,
-                enabled = enabled,
-                role = Role.Button,
-                onClick = onClick,
-            )
-            .padding(SimpanTheme.spacing.sm),
+        modifier =
+            modifier
+                .width(SimpanTheme.sizes.cardInteractiveWidth)
+                .alpha(if (enabled) 1f else state.disabledAlpha)
+                .clip(shape)
+                .background(colors.surface.copy(alpha = SimpanTheme.glass.floatingContainerAlpha))
+                .hairlineBorder(color = borderColor, shape = shape)
+                .clickable(
+                    interactionSource = interactionSource,
+                    indication = LocalIndication.current,
+                    enabled = enabled,
+                    role = Role.Button,
+                    onClick = onClick,
+                ).padding(SimpanTheme.spacing.sm),
         verticalArrangement = Arrangement.spacedBy(SimpanTheme.spacing.sm),
     ) {
         Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(SimpanTheme.sizes.cardInteractiveMediaHeight)
-                .clip(mediaShape)
-                .background(colors.surfaceContainer),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(SimpanTheme.sizes.cardInteractiveMediaHeight)
+                    .clip(mediaShape)
+                    .background(colors.surfaceContainer),
             contentAlignment = Alignment.Center,
         ) {
             if (media != null) {
@@ -212,7 +215,7 @@ private fun SimpanCardPreviewContent() {
             color = SimpanTheme.colors.onSurfaceVariant,
         )
         SimpanButton(
-            text = PreviewData.PrimaryAction,
+            text = PreviewData.PRIMARY_ACTION,
             onClick = {},
         )
     }

@@ -21,8 +21,9 @@ object HairlineBorder {
 fun Modifier.hairlineBorder(
     color: Color = SimpanTheme.colors.outline,
     shape: Shape = RectangleShape,
-): Modifier = border(
-    width = HairlineBorder.width,
-    color = color,
-    shape = shape,
-)
+): Modifier =
+    border(
+        width = HairlineBorder.width,
+        color = color,
+        shape = shape,
+    )

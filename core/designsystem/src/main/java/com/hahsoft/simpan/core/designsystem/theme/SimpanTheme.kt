@@ -70,28 +70,36 @@ fun SimpanTheme(
 
 object SimpanTheme {
     val colors: SimpanColors
-        @Composable @ReadOnlyComposable get() = LocalSimpanColors.current
+        @Composable @ReadOnlyComposable
+        get() = LocalSimpanColors.current
 
     val typography: SimpanTypography
-        @Composable @ReadOnlyComposable get() = LocalSimpanTypography.current
+        @Composable @ReadOnlyComposable
+        get() = LocalSimpanTypography.current
 
     val spacing: SimpanSpacing
-        @Composable @ReadOnlyComposable get() = LocalSimpanSpacing.current
+        @Composable @ReadOnlyComposable
+        get() = LocalSimpanSpacing.current
 
     val shapes: SimpanShapes
-        @Composable @ReadOnlyComposable get() = LocalSimpanShapes.current
+        @Composable @ReadOnlyComposable
+        get() = LocalSimpanShapes.current
 
     val motion: SimpanMotion
-        @Composable @ReadOnlyComposable get() = LocalSimpanMotion.current
+        @Composable @ReadOnlyComposable
+        get() = LocalSimpanMotion.current
 
     val glass: SimpanGlass
-        @Composable @ReadOnlyComposable get() = LocalSimpanGlass.current
+        @Composable @ReadOnlyComposable
+        get() = LocalSimpanGlass.current
 
     val sizes: SimpanSizes
-        @Composable @ReadOnlyComposable get() = LocalSimpanSizes.current
+        @Composable @ReadOnlyComposable
+        get() = LocalSimpanSizes.current
 
     val state: SimpanState
-        @Composable @ReadOnlyComposable get() = LocalSimpanState.current
+        @Composable @ReadOnlyComposable
+        get() = LocalSimpanState.current
 }
 
 private fun SimpanColors.toColorScheme(darkTheme: Boolean): ColorScheme {
@@ -133,13 +141,14 @@ private fun SimpanColors.toColorScheme(darkTheme: Boolean): ColorScheme {
     )
 }
 
-private fun SimpanShapes.toMaterialShapes(): Shapes = Shapes(
-    extraSmall = RoundedCornerShape(sm),
-    small = RoundedCornerShape(default),
-    medium = RoundedCornerShape(md),
-    large = RoundedCornerShape(lg),
-    extraLarge = RoundedCornerShape(xl),
-)
+private fun SimpanShapes.toMaterialShapes(): Shapes =
+    Shapes(
+        extraSmall = RoundedCornerShape(sm),
+        small = RoundedCornerShape(default),
+        medium = RoundedCornerShape(md),
+        large = RoundedCornerShape(lg),
+        extraLarge = RoundedCornerShape(xl),
+    )
 
 @Preview(name = "Simpan Light", showBackground = true)
 @Composable
@@ -164,10 +173,11 @@ private fun SimpanThemeDarkPreview() {
 @Composable
 private fun ThemePreviewContent() {
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(SimpanTheme.colors.background)
-            .padding(SimpanTheme.spacing.pageMargin),
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .background(SimpanTheme.colors.background)
+                .padding(SimpanTheme.spacing.pageMargin),
         verticalArrangement = Arrangement.spacedBy(SimpanTheme.spacing.sm),
     ) {
         Text(

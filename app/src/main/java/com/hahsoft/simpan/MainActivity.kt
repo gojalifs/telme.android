@@ -6,8 +6,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
-import com.hahsoft.simpan.core.designsystem.primitive.PrimitiveDemo
 import com.hahsoft.simpan.core.designsystem.theme.SimpanTheme
+import com.hahsoft.simpan.ui.chat.ChatRoute
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -15,7 +15,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             SimpanTheme {
-                PrimitiveDemo(modifier = Modifier.fillMaxSize())
+                ChatRoute(modifier = Modifier.fillMaxSize())
             }
         }
     }

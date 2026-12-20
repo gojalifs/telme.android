@@ -67,66 +67,66 @@ fun SimpanButton(
     val pressed by interactionSource.collectIsPressedAsState()
     val scale by animateFloatAsState(
         targetValue = if (pressed && enabled) state.pressedScale else 1f,
-        animationSpec = tween(
-            durationMillis = motion.stateChangeMs,
-            easing = motion.stateChangeEasing,
-        ),
+        animationSpec =
+            tween(
+                durationMillis = motion.stateChangeMs,
+                easing = motion.stateChangeEasing,
+            ),
         label = "SimpanButtonScale",
     )
 
     val isPrimary = variant == SimpanButtonVariant.Primary
-    val containerColor = when {
-        isPrimary && !enabled -> colors.primary.copy(alpha = state.disabledAlpha)
-        isPrimary -> colors.primary
-        !enabled -> colors.surface.copy(alpha = state.disabledAlpha)
-        else -> colors.surface.copy(alpha = glass.floatingContainerAlpha)
-    }
-    val contentColor = when {
-        isPrimary -> colors.onPrimary
-        !enabled -> colors.onSurface.copy(alpha = state.disabledAlpha)
-        else -> colors.onSurface
-    }
+    val containerColor =
+        when {
+            isPrimary && !enabled -> colors.primary.copy(alpha = state.disabledAlpha)
+            isPrimary -> colors.primary
+            !enabled -> colors.surface.copy(alpha = state.disabledAlpha)
+            else -> colors.surface.copy(alpha = glass.floatingContainerAlpha)
+        }
+    val contentColor =
+        when {
+            isPrimary -> colors.onPrimary
+            !enabled -> colors.onSurface.copy(alpha = state.disabledAlpha)
+            else -> colors.onSurface
+        }
     val horizontalPadding = if (isPrimary && leadingIcon == null) spacing.xl else spacing.lg
     val verticalPadding = if (isPrimary && leadingIcon == null) spacing.md else spacing.sm
 
     Box(
-        modifier = modifier
-            .minimumInteractiveComponentSize()
-            .graphicsLayer {
-                scaleX = scale
-                scaleY = scale
-            }
-            .then(
-                if (isPrimary && enabled) {
-                    Modifier.shadow(
-                        elevation = sizes.smallElevation,
-                        shape = shape,
-                        clip = false,
-                    )
-                } else {
-                    Modifier
-                },
-            )
-            .clip(shape)
-            .background(containerColor)
-            .then(
-                if (isPrimary) {
-                    Modifier
-                } else {
-                    Modifier.hairlineBorder(
-                        color = if (enabled) colors.outline else colors.outline.copy(alpha = state.disabledAlpha),
-                        shape = shape,
-                    )
-                },
-            )
-            .clickable(
-                interactionSource = interactionSource,
-                indication = LocalIndication.current,
-                enabled = enabled,
-                role = Role.Button,
-                onClick = onClick,
-            )
-            .padding(horizontal = horizontalPadding, vertical = verticalPadding),
+        modifier =
+            modifier
+                .minimumInteractiveComponentSize()
+                .graphicsLayer {
+                    scaleX = scale
+                    scaleY = scale
+                }.then(
+                    if (isPrimary && enabled) {
+                        Modifier.shadow(
+                            elevation = sizes.smallElevation,
+                            shape = shape,
+                            clip = false,
+                        )
+                    } else {
+                        Modifier
+                    },
+                ).clip(shape)
+                .background(containerColor)
+                .then(
+                    if (isPrimary) {
+                        Modifier
+                    } else {
+                        Modifier.hairlineBorder(
+                            color = if (enabled) colors.outline else colors.outline.copy(alpha = state.disabledAlpha),
+                            shape = shape,
+                        )
+                    },
+                ).clickable(
+                    interactionSource = interactionSource,
+                    indication = LocalIndication.current,
+                    enabled = enabled,
+                    role = Role.Button,
+                    onClick = onClick,
+                ).padding(horizontal = horizontalPadding, vertical = verticalPadding),
         contentAlignment = Alignment.Center,
     ) {
         CompositionLocalProvider(LocalContentColor provides contentColor) {
@@ -165,37 +165,38 @@ fun SimpanIconButton(
     val sizes = SimpanTheme.sizes
     val state = SimpanTheme.state
     val shape = CircleShape
-    val containerColor = if (enabled) {
-        colors.surface.copy(alpha = glass.floatingContainerAlpha)
-    } else {
-        colors.surface.copy(alpha = state.disabledAlpha)
-    }
-    val contentColor = if (enabled) {
-        colors.onSurface
-    } else {
-        colors.onSurface.copy(alpha = state.disabledAlpha)
-    }
+    val containerColor =
+        if (enabled) {
+            colors.surface.copy(alpha = glass.floatingContainerAlpha)
+        } else {
+            colors.surface.copy(alpha = state.disabledAlpha)
+        }
+    val contentColor =
+        if (enabled) {
+            colors.onSurface
+        } else {
+            colors.onSurface.copy(alpha = state.disabledAlpha)
+        }
 
     Box(
-        modifier = modifier
-            .minimumInteractiveComponentSize()
-            .size(sizes.iconButton)
-            .clip(shape)
-            .background(containerColor)
-            .hairlineBorder(
-                color = if (enabled) colors.outline else colors.outline.copy(alpha = state.disabledAlpha),
-                shape = shape,
-            )
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = LocalIndication.current,
-                enabled = enabled,
-                role = Role.Button,
-                onClick = onClick,
-            )
-            .semantics(mergeDescendants = true) {
-                this.contentDescription = contentDescription
-            },
+        modifier =
+            modifier
+                .minimumInteractiveComponentSize()
+                .size(sizes.iconButton)
+                .clip(shape)
+                .background(containerColor)
+                .hairlineBorder(
+                    color = if (enabled) colors.outline else colors.outline.copy(alpha = state.disabledAlpha),
+                    shape = shape,
+                ).clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = LocalIndication.current,
+                    enabled = enabled,
+                    role = Role.Button,
+                    onClick = onClick,
+                ).semantics(mergeDescendants = true) {
+                    this.contentDescription = contentDescription
+                },
         contentAlignment = Alignment.Center,
     ) {
         CompositionLocalProvider(LocalContentColor provides contentColor) {
@@ -213,7 +214,7 @@ fun SimpanIconButton(
 private fun SimpanButtonPreviewContent() {
     SimpanPreviewSurface {
         SimpanButton(
-            text = PreviewData.PrimaryAction,
+            text = PreviewData.PRIMARY_ACTION,
             onClick = {},
         )
         SimpanButton(
@@ -222,12 +223,12 @@ private fun SimpanButtonPreviewContent() {
             enabled = false,
         )
         SimpanButton(
-            text = PreviewData.SecondaryAction,
+            text = PreviewData.SECONDARY_ACTION,
             onClick = {},
             variant = SimpanButtonVariant.Secondary,
         )
         SimpanButton(
-            text = PreviewData.PrimaryAction,
+            text = PreviewData.PRIMARY_ACTION,
             onClick = {},
             leadingIcon = {
                 Icon(

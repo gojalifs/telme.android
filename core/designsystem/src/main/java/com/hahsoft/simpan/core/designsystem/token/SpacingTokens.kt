@@ -16,13 +16,14 @@ data class SimpanSpacing(
 )
 
 object SimpanSpacingTokens {
-    val default = SimpanSpacing(
-        gutterXs = 4.dp,
-        sm = 8.dp,
-        md = 12.dp,
-        lg = 16.dp,
-        xl = 24.dp,
-        section = 32.dp,
-        pageMargin = 16.dp,
-    )
+    val default =
+        SimpanSpacing(
+            gutterXs = 4.dp,
+            sm = 8.dp,
+            md = 12.dp,
+            lg = 16.dp,
+            xl = 24.dp,
+            section = 32.dp,
+            pageMargin = 16.dp,
+        )
 }

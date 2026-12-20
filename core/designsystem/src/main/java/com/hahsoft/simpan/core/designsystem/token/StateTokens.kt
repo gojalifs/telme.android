@@ -10,9 +10,10 @@ data class SimpanState(
 )
 
 object SimpanStateTokens {
-    val default = SimpanState(
-        disabledAlpha = 0.40f,
-        focusRingAlpha = 0.20f,
-        pressedScale = 0.95f,
-    )
+    val default =
+        SimpanState(
+            disabledAlpha = 0.40f,
+            focusRingAlpha = 0.20f,
+            pressedScale = 0.95f,
+        )
 }

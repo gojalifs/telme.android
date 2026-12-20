@@ -39,6 +39,7 @@ import com.hahsoft.simpan.core.designsystem.theme.SimpanTheme
 
 enum class SimpanTextFieldVariant {
     Text,
+    Pill,
     Url,
 }
 
@@ -67,27 +68,33 @@ fun SimpanTextField(
 
     val interactionSource = remember { MutableInteractionSource() }
     val focused by interactionSource.collectIsFocusedAsState()
-    val shape = RoundedCornerShape(
-        if (variant == SimpanTextFieldVariant.Url) {
-            SimpanTheme.shapes.full
-        } else {
-            SimpanTheme.shapes.lg
-        },
-    )
-    val borderColor = when {
-        isError -> colors.error
-        focused && enabled -> colors.primary
-        else -> colors.outline
-    }
+    val shape =
+        RoundedCornerShape(
+            if (variant == SimpanTextFieldVariant.Text) {
+                SimpanTheme.shapes.lg
+            } else {
+                SimpanTheme.shapes.full
+            },
+        )
+    val borderColor =
+        when {
+            isError -> colors.error
+            focused && enabled -> colors.primary
+            else -> colors.outline
+        }
     val textAlpha = if (enabled) 1f else state.disabledAlpha
-    val inputTextStyle = (if (variant == SimpanTextFieldVariant.Url) {
-        typography.monoSmall
-    } else {
-        typography.bodyLarge
-    }).copy(color = colors.onSurface.copy(alpha = textAlpha))
-    val containerColor = colors.surface.copy(
-        alpha = if (enabled) glass.floatingContainerAlpha else state.disabledAlpha,
-    )
+    val inputTextStyle =
+        (
+            if (variant == SimpanTextFieldVariant.Url) {
+                typography.monoSmall
+            } else {
+                typography.bodyLarge
+            }
+        ).copy(color = colors.onSurface.copy(alpha = textAlpha))
+    val containerColor =
+        colors.surface.copy(
+            alpha = if (enabled) glass.floatingContainerAlpha else state.disabledAlpha,
+        )
     val borderWidth = if (focused && enabled) HairlineBorder.width * 2 else HairlineBorder.width
     val horizontalStartPadding = if (leadingIcon != null) spacing.md else spacing.lg
 
@@ -115,21 +122,21 @@ fun SimpanTextField(
             keyboardActions = keyboardActions,
             decorationBox = { innerTextField ->
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(shape)
-                        .background(containerColor)
-                        .border(
-                            width = borderWidth,
-                            color = borderColor.copy(alpha = if (enabled) 1f else state.disabledAlpha),
-                            shape = shape,
-                        )
-                        .padding(
-                            start = horizontalStartPadding,
-                            end = spacing.lg,
-                            top = spacing.md,
-                            bottom = spacing.md,
-                        ),
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(shape)
+                            .background(containerColor)
+                            .border(
+                                width = borderWidth,
+                                color = borderColor.copy(alpha = if (enabled) 1f else state.disabledAlpha),
+                                shape = shape,
+                            ).padding(
+                                start = horizontalStartPadding,
+                                end = spacing.lg,
+                                top = spacing.md,
+                                bottom = spacing.md,
+                            ),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(spacing.sm),
                 ) {
@@ -181,7 +188,7 @@ private fun SimpanTextFieldPreviewContent() {
         value = "https://www.tiktok.com/@simpan/video/123",
         onValueChange = {},
         label = "Tautan Media",
-        placeholder = PreviewData.UrlPlaceholder,
+        placeholder = PreviewData.URL_PLACEHOLDER,
         hint = "Mendukung link langsung atau hasil share dari aplikasi lain.",
         variant = SimpanTextFieldVariant.Url,
         leadingIcon = {
@@ -191,6 +198,18 @@ private fun SimpanTextFieldPreviewContent() {
             )
         },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
+    )
+    SimpanTextField(
+        value = "",
+        onValueChange = {},
+        placeholder = "Tulis pesan...",
+        variant = SimpanTextFieldVariant.Pill,
+        leadingIcon = {
+            Icon(
+                imageVector = Icons.Outlined.Link,
+                contentDescription = null,
+            )
+        },
     )
     SimpanTextField(
         value = "",
