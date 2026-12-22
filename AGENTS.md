@@ -8,7 +8,7 @@ Jangan menambah library atau pola baru di luar stack yang ditetapkan tanpa perse
 
 - Aplikasi Android **Simpan** (Komunitas).
 - Package/applicationId: `com.hahsoft.simpan`.
-- Modul saat ini: `:app`, `:core:designsystem`.
+- Modul saat ini: `:app`, `:core:designsystem`, `:core:navigation`, `:feature:chat`.
 - Modul baru wajib mengikuti jenis: `:feature:*` untuk fitur, `:core:*` untuk shared/domain/data.
 - Semua versi dependency wajib lewat `gradle/libs.versions.toml`; jangan hardcode versi di `build.gradle.kts`.
 
@@ -96,9 +96,10 @@ Setiap perubahan wajib lulus:
 
 ```bash
 ./gradlew ktlintCheck detekt \
-  :app:lintDebug :core:designsystem:lintDebug \
+  :app:lintDebug :core:designsystem:lintDebug :core:navigation:lintDebug :feature:chat:lintDebug \
   :app:assembleDebug \
   :app:testDebugUnitTest :core:designsystem:testDebugUnitTest \
+  :core:navigation:testDebugUnitTest :feature:chat:testDebugUnitTest \
   :core:designsystem:verifyRoborazziDebug
 ```
 

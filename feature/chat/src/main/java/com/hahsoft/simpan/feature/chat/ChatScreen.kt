@@ -1,4 +1,4 @@
-package com.hahsoft.simpan.ui.chat
+package com.hahsoft.simpan.feature.chat
 
 import android.content.res.Configuration
 import androidx.compose.foundation.background
@@ -28,11 +28,6 @@ import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,15 +44,6 @@ import com.hahsoft.simpan.core.designsystem.primitive.GlassSurface
 import com.hahsoft.simpan.core.designsystem.primitive.GradientCanvas
 import com.hahsoft.simpan.core.designsystem.primitive.hairlineBorder
 import com.hahsoft.simpan.core.designsystem.theme.SimpanTheme
-import java.time.LocalTime
-import java.time.format.DateTimeFormatter
-
-data class ChatMessage(
-    val id: Long,
-    val text: String,
-    val timestamp: String,
-    val isOutgoing: Boolean,
-)
 
 private val SampleMessages =
     listOf(
@@ -86,35 +72,6 @@ private val SampleMessages =
             isOutgoing = true,
         ),
     )
-
-private val TimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
-
-@Composable
-fun ChatRoute(modifier: Modifier = Modifier) {
-    var input by rememberSaveable { mutableStateOf("") }
-    var messages by remember { mutableStateOf(SampleMessages) }
-
-    ChatScreen(
-        messages = messages,
-        input = input,
-        onInputChange = { input = it },
-        onSend = {
-            val text = input.trim()
-            if (text.isNotEmpty()) {
-                messages = messages +
-                    ChatMessage(
-                        id = (messages.maxOfOrNull { it.id } ?: 0L) + 1L,
-                        text = text,
-                        timestamp = LocalTime.now().format(TimeFormatter),
-                        isOutgoing = true,
-                    )
-                input = ""
-            }
-        },
-        onBack = {},
-        modifier = modifier,
-    )
-}
 
 @Composable
 fun ChatScreen(

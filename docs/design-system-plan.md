@@ -320,4 +320,4 @@ Motion:
 
 ## 10. Langkah berikutnya
 
-Roadmap design system Phase 0–7 selesai. Berikutnya: mulai fitur pertama (mis. `:feature:chat`), wiring DI (Hilt), dan tambahkan architecture test saat feature module mulai bertambah.
+Roadmap design system Phase 0–7 selesai. Fitur pertama `:feature:chat` sudah memakai Navigation 3 + Koin; berikutnya: repository/use case chat, fitur baru, dan architecture test saat jumlah feature bertambah.

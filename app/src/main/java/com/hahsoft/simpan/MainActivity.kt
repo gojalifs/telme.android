@@ -4,10 +4,16 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.ui.Modifier
+import androidx.compose.runtime.Composable
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.ui.NavDisplay
 import com.hahsoft.simpan.core.designsystem.theme.SimpanTheme
-import com.hahsoft.simpan.ui.chat.ChatRoute
+import com.hahsoft.simpan.core.navigation.Navigator
+import org.koin.compose.koinInject
+import org.koin.compose.navigation3.koinEntryProvider
+import org.koin.core.annotation.KoinExperimentalAPI
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -15,8 +21,25 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             SimpanTheme {
-                ChatRoute(modifier = Modifier.fillMaxSize())
+                SimpanApp()
             }
         }
     }
+}
+
+@OptIn(KoinExperimentalAPI::class)
+@Composable
+private fun SimpanApp() {
+    val navigator = koinInject<Navigator>()
+
+    NavDisplay(
+        backStack = navigator.backStack,
+        onBack = navigator::back,
+        entryDecorators =
+            listOf(
+                rememberSaveableStateHolderNavEntryDecorator(),
+                rememberViewModelStoreNavEntryDecorator(),
+            ),
+        entryProvider = koinEntryProvider<NavKey>(),
+    )
 }
