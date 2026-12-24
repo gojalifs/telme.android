@@ -1,6 +1,6 @@
 # Plan Implementasi Design System — Telme Android
 
-Status: Phase 0–7 selesai
+Status: Phase 0–7 selesai; fitur `:feature:chat`, `:feature:settings`, `:feature:media` + layer domain/data + quality gate lengkap selesai (commit `da665ee`)
 Sumber desain: Stitch project `projects/12907798403550808431` ("Telme"), design system `assets/canvas_node_node_299274127993336509` — **"simpan! — Liquid Glass Design System"**.
 
 ## 1. Konteks
@@ -9,10 +9,11 @@ Sumber desain: Stitch project `projects/12907798403550808431` ("Telme"), design 
 - Package dan applicationId tetap `com.hahsoft.simpan` (tidak di-rename).
 - Prefix API design system: `Simpan*` / `SimpanTheme`.
 - Design system Stitch: Liquid Glass, soft daylight/nocturne palette, tipografi Alata + Instrument Sans + Red Hat Mono, radius 6–24/full, spasi 4/8/12/16/24/32, motion 120/220/150 ms.
-- Kondisi saat ini:
-  - `app/src/main/java/com/hahsoft/simpan/ui/theme/Theme.kt` masih memakai skema ungu default dan `dynamicColor = true`.
+- Kondisi awal (saat plan dibuat):
+  - `app/src/main/java/com/hahsoft/simpan/ui/theme/Theme.kt` memakai skema ungu default dan `dynamicColor = true`.
   - Belum ada layer token, modul design system, atau komponen reusable.
-  - `MainActivity` masih menampilkan layar template.
+  - `MainActivity` menampilkan layar template.
+- Kondisi saat ini: seluruh target di bawah sudah terimplementasi; lihat Bagian 10.
 
 Tujuan: menjadikan design system Stitch sebagai satu-satunya sumber kebenaran visual, dengan arsitektur yang siap tumbuh (clean code, modular, testable) tanpa over-engineering di awal.
 
@@ -25,8 +26,9 @@ Tujuan: menjadikan design system Stitch sebagai satu-satunya sumber kebenaran vi
 | Dynamic color | Dimatikan (`dynamicColor = false`) |
 | Font | Dibundel di `res/font` (Alata, Instrument Sans, Red Hat Mono) + lisensi OFL |
 | Blur | v1 tanpa blur (translucent + border + scrim); v2 opsional untuk elemen floating |
-| Modularisasi awal | `:app` + `:core:designsystem`; feature module menyusul |
-| DI | Ditunda; rekomendasi Hilt saat feature pertama dibuat |
+| Modularisasi | `:app`, `:core:designsystem`, `:core:navigation`, `:core:domain`, `:core:data`, `:feature:chat`, `:feature:settings`, `:feature:media` |
+| Navigasi | Jetpack Navigation 3 (`androidx.navigation3`); key `@Serializable : NavKey`; `NavigationActions` untuk antar-feature |
+| DI | Koin 4.2.x (`koin-android`, `koin-androidx-compose`, `koin-compose-navigation3`), satu module per fitur/core |
 
 ## 3. Target arsitektur
 
@@ -34,21 +36,21 @@ Tujuan: menjadikan design system Stitch sebagai satu-satunya sumber kebenaran vi
 
 ```
 :app                     -> composition root, navigation, DI wiring
-:core:designsystem       -> token, theme, primitive, komponen UI
-:core:common             -> Result, dispatcher, util murni
-:core:domain             -> model, use case, repository interface (pure Kotlin)
-:core:data               -> implementasi repository, network, database
-:feature:chat
-:feature:media
-:feature:settings
+:core:designsystem       -> token, theme, primitive, komponen UI (selesai)
+:core:navigation         -> Navigator, NavigationActions, NavigationState (selesai)
+:core:domain             -> model, use case, repository interface (pure Kotlin, selesai)
+:core:data               -> implementasi repository in-memory (selesai)
+:feature:chat            -> selesai
+:feature:media           -> selesai
+:feature:settings        -> selesai
 ```
 
 ### 3.2 Aturan dependensi
 
 ```
-:feature:*          -> :core:domain, :core:designsystem, :core:common
+:feature:*          -> :core:domain, :core:designsystem, :core:navigation
 :core:data          -> :core:domain
-:app                -> semua feature
+:app                -> semua feature + :core:data
 :core:designsystem  -> hanya AndroidX/Compose (tidak tahu domain/data/feature)
 ```
 
@@ -315,9 +317,20 @@ Motion:
 | Font tidak konsisten | Bundle font + lisensi OFL |
 | Dynamic color menimpa brand | `dynamicColor = false` |
 | Token `error` Stitch rancu dengan M3 | Pisahkan `errorSoft`/`errorContainer` vs `error` kuat |
-| Over-modularisasi terlalu dini | Hanya `:core:designsystem` sekarang; feature module menyusul |
+| Over-modularisasi terlalu dini | Bertahap: mulai dari `:core:designsystem`, lalu core/feature saat kebutuhan muncul (ditegakkan architecture test) |
 | Nama proyek Telme vs package simpan | Package tetap `simpan`; branding aplikasi bisa diubah lewat `strings.xml` |
 
-## 10. Langkah berikutnya
+## 10. Progress & langkah berikutnya
+
+| Item | Status |
+|---|---|
+| Design system Phase 0–7 (token, theme, primitive, komponen, adopsi, hardening) | Selesai |
+| `:core:navigation` (Navigation 3 + `NavigationActions`) | Selesai |
+| `:core:domain` + `:core:data` (chat, settings, media) | Selesai (in-memory) |
+| `:feature:chat`, `:feature:settings`, `:feature:media` | Selesai |
+| Unit test + 100% line coverage (`jacocoCoverageVerification`) | Selesai |
+| Compose UI test (Robolectric) + Roborazzi + instrumented test | Selesai |
+| Architecture test + CI | Selesai |
+| Implementasi repository nyata (network/database/persistensi) | Belum dimulai |
 
 Roadmap design system Phase 0–7 selesai. Fitur `:feature:chat`, `:feature:settings`, dan `:feature:media` sudah memakai Navigation 3 + Koin + `SimpanTheme`, dengan data dipisahkan ke `:core:domain` (model, repository interface, use case) dan `:core:data` (implementasi in-memory). Navigasi antar-feature lewat `NavigationActions` di `:core:navigation` tanpa dependency antar-feature. Quality gate mencakup 100% line coverage (`jacocoCoverageVerification`), Compose UI test, Roborazzi, instrumented test `:app:connectedDebugAndroidTest`, dan architecture test berbasis source scanning.
