@@ -1,14 +1,20 @@
 package com.hahsoft.simpan.feature.chat
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.hahsoft.simpan.core.domain.chat.ChatMessage
+import com.hahsoft.simpan.core.domain.chat.ObserveChatMessagesUseCase
+import com.hahsoft.simpan.core.domain.chat.SendChatMessageUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
-import java.time.LocalTime
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import java.time.format.DateTimeFormatter
 
-data class ChatMessage(
+data class ChatMessageUi(
     val id: Long,
     val text: String,
     val timestamp: String,
@@ -16,68 +22,47 @@ data class ChatMessage(
 )
 
 data class ChatUiState(
-    val messages: List<ChatMessage> = emptyList(),
+    val messages: List<ChatMessageUi> = emptyList(),
     val input: String = "",
 )
 
-class ChatViewModel : ViewModel() {
-    private val _uiState =
-        MutableStateFlow(
-            ChatUiState(
-                messages =
-                    listOf(
-                        ChatMessage(
-                            id = 1L,
-                            text = "Halo! Tempel tautan TikTok, X, atau Instagram di bawah ya.",
-                            timestamp = "09:41",
-                            isOutgoing = false,
-                        ),
-                        ChatMessage(
-                            id = 2L,
-                            text = "https://www.tiktok.com/@simpan/video/123",
-                            timestamp = "09:42",
-                            isOutgoing = true,
-                        ),
-                        ChatMessage(
-                            id = 3L,
-                            text = "Tautan diterima. Video 1080p sedang disiapkan.",
-                            timestamp = "09:42",
-                            isOutgoing = false,
-                        ),
-                        ChatMessage(
-                            id = 4L,
-                            text = "Siap, simpan otomatis ke galeri ya.",
-                            timestamp = "09:43",
-                            isOutgoing = true,
-                        ),
-                    ),
-            ),
+class ChatViewModel(
+    observeChatMessages: ObserveChatMessagesUseCase,
+    private val sendChatMessage: SendChatMessageUseCase,
+) : ViewModel() {
+    private val input = MutableStateFlow("")
+
+    val uiState: StateFlow<ChatUiState> =
+        combine(
+            observeChatMessages().map { messages -> messages.map(ChatMessage::toUi) },
+            input,
+        ) { messages, input ->
+            ChatUiState(messages = messages, input = input)
+        }.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = ChatUiState(),
         )
-    val uiState: StateFlow<ChatUiState> = _uiState.asStateFlow()
 
     fun onInputChange(value: String) {
-        _uiState.update { it.copy(input = value) }
+        input.value = value
     }
 
     fun onSend() {
-        val text = _uiState.value.input.trim()
-        if (text.isEmpty()) return
-        _uiState.update { state ->
-            state.copy(
-                messages =
-                    state.messages +
-                        ChatMessage(
-                            id = (state.messages.maxOfOrNull { it.id } ?: 0L) + 1L,
-                            text = text,
-                            timestamp = LocalTime.now().format(TimeFormatter),
-                            isOutgoing = true,
-                        ),
-                input = "",
-            )
+        viewModelScope.launch {
+            if (sendChatMessage(input.value)) {
+                input.value = ""
+            }
         }
     }
-
-    private companion object {
-        val TimeFormatter: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
-    }
 }
+
+private val TimeFormatter: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
+
+private fun ChatMessage.toUi(): ChatMessageUi =
+    ChatMessageUi(
+        id = id,
+        text = text,
+        timestamp = timestamp.format(TimeFormatter),
+        isOutgoing = isOutgoing,
+    )

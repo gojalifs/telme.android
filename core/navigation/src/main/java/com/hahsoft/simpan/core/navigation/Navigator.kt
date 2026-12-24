@@ -12,6 +12,14 @@ interface Navigator {
     fun back()
 }
 
+interface NavigationActions {
+    fun openChat(conversationId: String?)
+
+    fun openSettings()
+
+    fun openMedia()
+}
+
 class NavigationState(
     startRoute: NavKey,
 ) : Navigator {

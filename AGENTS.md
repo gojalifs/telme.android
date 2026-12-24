@@ -8,7 +8,7 @@ Jangan menambah library atau pola baru di luar stack yang ditetapkan tanpa perse
 
 - Aplikasi Android **Simpan** (Komunitas).
 - Package/applicationId: `com.hahsoft.simpan`.
-- Modul saat ini: `:app`, `:core:designsystem`, `:core:navigation`, `:feature:chat`.
+- Modul saat ini: `:app`, `:core:designsystem`, `:core:navigation`, `:core:domain`, `:core:data`, `:feature:chat`, `:feature:settings`, `:feature:media`.
 - Modul baru wajib mengikuti jenis: `:feature:*` untuk fitur, `:core:*` untuk shared/domain/data.
 - Semua versi dependency wajib lewat `gradle/libs.versions.toml`; jangan hardcode versi di `build.gradle.kts`.
 
@@ -96,14 +96,18 @@ Setiap perubahan wajib lulus:
 
 ```bash
 ./gradlew ktlintCheck detekt \
-  :app:lintDebug :core:designsystem:lintDebug :core:navigation:lintDebug :feature:chat:lintDebug \
+  :app:lintDebug :core:designsystem:lintDebug :core:navigation:lintDebug :core:domain:lintDebug :core:data:lintDebug \
+  :feature:chat:lintDebug :feature:settings:lintDebug :feature:media:lintDebug \
   :app:assembleDebug \
   :app:testDebugUnitTest :core:designsystem:testDebugUnitTest \
-  :core:navigation:testDebugUnitTest :feature:chat:testDebugUnitTest \
+  :core:navigation:testDebugUnitTest :core:domain:testDebugUnitTest :core:data:testDebugUnitTest \
+  :feature:chat:testDebugUnitTest :feature:settings:testDebugUnitTest :feature:media:testDebugUnitTest \
+  jacocoCoverageVerification \
   :core:designsystem:verifyRoborazziDebug
 ```
 
 - Tambah test untuk logika/token/komponen baru.
+- `jacocoCoverageVerification` menegakkan **100% line coverage** pada kode logika (use case, repository, ViewModel, token/enum, navigation state/actions). Pengecualian hanya untuk artifact compiler/generated & UI glue: `*Kt` (file facade, composable, preview, Koin module), `*Route` (NavKey `@Serializable`), `*Activity`/`*Application`, `*Companion`, `*serializer`, `*DefaultImpls`. Lapisan UI diverifikasi lewat Compose UI test (Robolectric) dan Roborazzi; alur penuh lewat `:app:connectedDebugAndroidTest` (emulator/device).
 - Perubahan tampilan komponen design system wajib menyertakan update screenshot test di `core/designsystem/src/test/screenshots/` (rekam dengan `./gradlew :core:designsystem:recordRoborazziDebug`, verifikasi dengan `verifyRoborazziDebug`).
 - Jangan commit secret/API key atau file lokal (`opencode.jsonc`, `local.properties`).
 

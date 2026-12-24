@@ -320,4 +320,4 @@ Motion:
 
 ## 10. Langkah berikutnya
 
-Roadmap design system Phase 0–7 selesai. Fitur pertama `:feature:chat` sudah memakai Navigation 3 + Koin; berikutnya: repository/use case chat, fitur baru, dan architecture test saat jumlah feature bertambah.
+Roadmap design system Phase 0–7 selesai. Fitur `:feature:chat`, `:feature:settings`, dan `:feature:media` sudah memakai Navigation 3 + Koin + `SimpanTheme`, dengan data dipisahkan ke `:core:domain` (model, repository interface, use case) dan `:core:data` (implementasi in-memory). Navigasi antar-feature lewat `NavigationActions` di `:core:navigation` tanpa dependency antar-feature. Quality gate mencakup 100% line coverage (`jacocoCoverageVerification`), Compose UI test, Roborazzi, instrumented test `:app:connectedDebugAndroidTest`, dan architecture test berbasis source scanning.

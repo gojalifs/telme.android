@@ -26,6 +26,7 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.Send
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -47,25 +48,25 @@ import com.hahsoft.simpan.core.designsystem.theme.SimpanTheme
 
 private val SampleMessages =
     listOf(
-        ChatMessage(
+        ChatMessageUi(
             id = 1L,
             text = "Halo! Tempel tautan TikTok, X, atau Instagram di bawah ya.",
             timestamp = "09:41",
             isOutgoing = false,
         ),
-        ChatMessage(
+        ChatMessageUi(
             id = 2L,
             text = "https://www.tiktok.com/@simpan/video/123",
             timestamp = "09:42",
             isOutgoing = true,
         ),
-        ChatMessage(
+        ChatMessageUi(
             id = 3L,
             text = "Tautan diterima. Video 1080p sedang disiapkan.",
             timestamp = "09:42",
             isOutgoing = false,
         ),
-        ChatMessage(
+        ChatMessageUi(
             id = 4L,
             text = "Siap, simpan otomatis ke galeri ya.",
             timestamp = "09:43",
@@ -75,11 +76,12 @@ private val SampleMessages =
 
 @Composable
 fun ChatScreen(
-    messages: List<ChatMessage>,
+    messages: List<ChatMessageUi>,
     input: String,
     onInputChange: (String) -> Unit,
     onSend: () -> Unit,
     onBack: () -> Unit,
+    onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     GradientCanvas(modifier = modifier.fillMaxSize()) {
@@ -89,7 +91,7 @@ fun ChatScreen(
                     .fillMaxSize()
                     .imePadding(),
         ) {
-            ChatTopBar(onBack = onBack)
+            ChatTopBar(onBack = onBack, onOpenSettings = onOpenSettings)
             LazyColumn(
                 modifier =
                     Modifier
@@ -118,7 +120,10 @@ fun ChatScreen(
 }
 
 @Composable
-private fun ChatTopBar(onBack: () -> Unit) {
+private fun ChatTopBar(
+    onBack: () -> Unit,
+    onOpenSettings: () -> Unit,
+) {
     val colors = SimpanTheme.colors
     val spacing = SimpanTheme.spacing
 
@@ -198,13 +203,23 @@ private fun ChatTopBar(onBack: () -> Unit) {
                     )
                 },
             )
+            SimpanIconButton(
+                onClick = onOpenSettings,
+                contentDescription = "Pengaturan",
+                icon = {
+                    Icon(
+                        imageVector = Icons.Outlined.Settings,
+                        contentDescription = null,
+                    )
+                },
+            )
         }
     }
 }
 
 @Composable
 private fun ChatBubble(
-    message: ChatMessage,
+    message: ChatMessageUi,
     modifier: Modifier = Modifier,
 ) {
     val colors = SimpanTheme.colors
@@ -330,6 +345,7 @@ private fun ChatScreenLightPreview() {
             onInputChange = {},
             onSend = {},
             onBack = {},
+            onOpenSettings = {},
         )
     }
 }
@@ -348,6 +364,7 @@ private fun ChatScreenDarkPreview() {
             onInputChange = {},
             onSend = {},
             onBack = {},
+            onOpenSettings = {},
         )
     }
 }

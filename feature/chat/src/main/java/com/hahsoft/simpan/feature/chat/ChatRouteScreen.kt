@@ -11,6 +11,7 @@ import org.koin.compose.viewmodel.koinViewModel
 fun ChatRouteScreen(
     route: ChatRoute,
     onBack: () -> Unit,
+    onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ChatViewModel = koinViewModel(),
 ) {
@@ -23,6 +24,7 @@ fun ChatRouteScreen(
             onInputChange = viewModel::onInputChange,
             onSend = viewModel::onSend,
             onBack = onBack,
+            onOpenSettings = onOpenSettings,
             modifier = modifier,
         )
     }

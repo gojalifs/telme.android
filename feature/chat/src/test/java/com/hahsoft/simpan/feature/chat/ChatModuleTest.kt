@@ -1,5 +1,7 @@
 package com.hahsoft.simpan.feature.chat
 
+import com.hahsoft.simpan.core.domain.chat.ChatRepository
+import com.hahsoft.simpan.core.navigation.NavigationActions
 import org.junit.Test
 import org.koin.core.annotation.KoinExperimentalAPI
 import org.koin.dsl.koinApplication
@@ -12,7 +14,7 @@ class ChatModuleTest : KoinTest {
     fun moduleIsValid() {
         val application = koinApplication { modules(chatModule) }
         try {
-            chatModule.verify()
+            chatModule.verify(extraTypes = listOf(ChatRepository::class, NavigationActions::class))
         } finally {
             application.close()
         }
