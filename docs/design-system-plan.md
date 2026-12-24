@@ -255,7 +255,7 @@ Motion:
 - [x] Dynamic color dimatikan.
 - [x] Font dibundel.
 - [x] Blur v1 tanpa blur, v2 opsional.
-- [x] DI ditunda.
+- [x] DI: Koin 4.2.x (keputusan awal ditunda, diterapkan saat feature pertama dibuat).
 
 ### Phase 1 — Scaffolding
 - [x] Buat modul `:core:designsystem`.
@@ -305,8 +305,9 @@ Motion:
 - Compose UI test: enabled/disabled, klik, semantics role, content description.
 - Screenshot test: semua komponen light/dark + RTL + font scale via Roborazzi (golden di `core/designsystem/src/test/screenshots/`).
 - Kualitas kode: ktlint (format), detekt (kompleksitas/naming), Android Lint.
-- Architecture test opsional (Konsist): larang `Color(0x` di luar `token/`, larang import warna mentah di `:feature:*`.
-- CI: `ktlintCheck`, `detekt`, `lintDebug`, `assembleDebug`, unit test, dan `verifyRoborazziDebug`.
+- Architecture test (`ArchitectureTest` berbasis source scanning, tanpa library tambahan): larang `Color(0x` di luar `token/`, dp/sp mentah di `:feature:*`/`:app`, Nav2, Hilt/Dagger, legacy state, dan pelanggaran layer.
+- Coverage: `jacocoCoverageVerification` menegakkan 100% line coverage pada kode logika.
+- CI: `ktlintCheck`, `detekt`, `lintDebug`, `assembleDebug`, unit test, `jacocoCoverageVerification`, `verifyRoborazziDebug`, dan job emulator `:app:connectedDebugAndroidTest`.
 
 ## 9. Risiko dan mitigasi
 
