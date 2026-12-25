@@ -25,7 +25,10 @@ Jangan menambah library atau pola baru di luar stack yang ditetapkan tanpa perse
 | Test | JUnit4, Robolectric, Roborazzi, Compose UI test, `koin-test` | test framework lain tanpa persetujuan |
 | Quality | ktlint, detekt, Android Lint, CI GitHub Actions | merge tanpa quality gate hijau |
 
-Jika butuh area yang belum ditetapkan (networking, database, image loader), **tanya user dulu**; jangan pilih library sendiri.
+| Database | **Room** (`androidx.room`, KSP `androidx.room:room-compiler`; butuh `android.disallowKotlinSourceSets=false` di `gradle.properties` untuk built-in Kotlin AGP 9) | KAPT, SQLite mentah |
+| Lokal key-value | **DataStore Preferences** (`androidx.datastore:datastore-preferences`) | SharedPreferences |
+
+Jika butuh area yang belum ditetapkan (networking, image loader), **tanya user dulu**; jangan pilih library sendiri.
 
 ## Navigasi — Navigation 3
 

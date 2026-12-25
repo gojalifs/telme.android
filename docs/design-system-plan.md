@@ -1,6 +1,6 @@
 # Plan Implementasi Design System — Telme Android
 
-Status: Phase 0–7 selesai; fitur `:feature:chat`, `:feature:settings`, `:feature:media` + layer domain/data + quality gate lengkap selesai (commit `da665ee`)
+Status: Phase 0–7 selesai; fitur `:feature:chat`, `:feature:settings`, `:feature:media` + layer domain/data (Room + DataStore) + quality gate lengkap selesai
 Sumber desain: Stitch project `projects/12907798403550808431` ("Telme"), design system `assets/canvas_node_node_299274127993336509` — **"simpan! — Liquid Glass Design System"**.
 
 ## 1. Konteks
@@ -327,11 +327,11 @@ Motion:
 |---|---|
 | Design system Phase 0–7 (token, theme, primitive, komponen, adopsi, hardening) | Selesai |
 | `:core:navigation` (Navigation 3 + `NavigationActions`) | Selesai |
-| `:core:domain` + `:core:data` (chat, settings, media) | Selesai (in-memory) |
+| `:core:domain` + `:core:data` (chat, settings, media) | Selesai (Room + DataStore Preferences) |
 | `:feature:chat`, `:feature:settings`, `:feature:media` | Selesai |
 | Unit test + 100% line coverage (`jacocoCoverageVerification`) | Selesai |
 | Compose UI test (Robolectric) + Roborazzi + instrumented test | Selesai |
 | Architecture test + CI | Selesai |
-| Implementasi repository nyata (network/database/persistensi) | Belum dimulai |
+| Implementasi repository nyata (Room + DataStore Preferences) | Selesai |
 
-Roadmap design system Phase 0–7 selesai. Fitur `:feature:chat`, `:feature:settings`, dan `:feature:media` sudah memakai Navigation 3 + Koin + `SimpanTheme`, dengan data dipisahkan ke `:core:domain` (model, repository interface, use case) dan `:core:data` (implementasi in-memory). Navigasi antar-feature lewat `NavigationActions` di `:core:navigation` tanpa dependency antar-feature. Quality gate mencakup 100% line coverage (`jacocoCoverageVerification`), Compose UI test, Roborazzi, instrumented test `:app:connectedDebugAndroidTest`, dan architecture test berbasis source scanning.
+Roadmap design system Phase 0–7 selesai. Fitur `:feature:chat`, `:feature:settings`, dan `:feature:media` sudah memakai Navigation 3 + Koin + `SimpanTheme`, dengan data dipisahkan ke `:core:domain` (model, repository interface, use case) dan `:core:data` (Room + DataStore Preferences). Navigasi antar-feature lewat `NavigationActions` di `:core:navigation` tanpa dependency antar-feature. Quality gate mencakup 100% line coverage (`jacocoCoverageVerification`), Compose UI test, Roborazzi, instrumented test `:app:connectedDebugAndroidTest`, dan architecture test berbasis source scanning.
