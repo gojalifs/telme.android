@@ -1,0 +1,897 @@
+openapi: 3.1.0
+info:
+  title: Telme Downloader API
+  description: 'REST API untuk memeriksa (inspect) tautan media sosial, membuat job
+    unduhan, memantau status job, dan mengunduh hasilnya lewat signed URL.
+
+
+    Platform yang didukung: TikTok, Instagram, Threads, dan X/Twitter (khusus HTTPS).
+
+
+    Identitas pemanggil dapat berupa akun terdaftar (header `Authorization: Bearer
+    <token>`) atau mode anonim (header `X-Device-ID` berisi ID acak 16-128 karakter
+    `[A-Za-z0-9_-]`).'
+  version: 1.0.0
+paths:
+  /health:
+    get:
+      tags:
+      - System
+      summary: Health check
+      operationId: health_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        '503':
+          description: Database atau Redis tidak tersedia.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /v1/auth/register:
+    post:
+      tags:
+      - Auth
+      summary: Registrasi akun email/password
+      operationId: register_v1_auth_register_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '409':
+          description: Email sudah terdaftar.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/auth/login:
+    post:
+      tags:
+      - Auth
+      summary: Login email/password
+      operationId: login_v1_auth_login_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '401':
+          description: Email atau password salah.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/auth/google:
+    post:
+      tags:
+      - Auth
+      summary: Login dengan Google ID token
+      operationId: google_login_v1_auth_google_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GoogleLoginRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '401':
+          description: Credential Google tidak valid atau email belum terverifikasi.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Email sudah terhubung ke akun Google lain.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Google Sign-In belum dikonfigurasi.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/me:
+    get:
+      tags:
+      - Auth
+      summary: Profil pemanggil saat ini
+      operationId: me_v1_me_get
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          description: 'Format: `Bearer <JWT>` untuk akun terdaftar.'
+          title: Authorization
+        description: 'Format: `Bearer <JWT>` untuk akun terdaftar.'
+      - name: X-Device-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          description: ID perangkat acak 16-128 karakter `[A-Za-z0-9_-]` untuk mode
+            anonim.
+          title: X-Device-Id
+        description: ID perangkat acak 16-128 karakter `[A-Za-z0-9_-]` untuk mode
+          anonim.
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MeResponse'
+        '400':
+          description: X-Device-ID tidak valid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Token tidak valid atau akun tidak ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/inspect:
+    post:
+      tags:
+      - Downloads
+      summary: Periksa metadata tautan media sosial
+      description: Memvalidasi URL (HTTPS + domain platform yang didukung), mengambil
+        metadata, dan menyimpan hasil inspect yang berlaku selama `expires_in` detik.
+        `inspection_id` bersifat sekali pakai saat dipakai untuk membuat job.
+      operationId: inspect_v1_inspect_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          description: 'Format: `Bearer <JWT>` untuk akun terdaftar.'
+          title: Authorization
+        description: 'Format: `Bearer <JWT>` untuk akun terdaftar.'
+      - name: X-Device-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          description: ID perangkat acak 16-128 karakter `[A-Za-z0-9_-]` untuk mode
+            anonim.
+          title: X-Device-Id
+        description: ID perangkat acak 16-128 karakter `[A-Za-z0-9_-]` untuk mode
+          anonim.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InspectRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InspectResponse'
+        '400':
+          description: URL tidak valid atau platform belum didukung.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Extractor gagal membaca media.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Kesalahan tak terduga saat memeriksa media.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /v1/jobs:
+    post:
+      tags:
+      - Downloads
+      summary: Buat job unduhan dari hasil inspect
+      description: Mengantrekan job unduhan berdasarkan `inspection_id`. `height`
+        opsional untuk memilih kualitas video (mis. 720). Job diproses asinkron oleh
+        worker; pantau lewat GET /v1/jobs/{job_id}. Kuota bersifat rolling 24 jam
+        per pemilik.
+      operationId: create_job_v1_jobs_post
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          description: 'Format: `Bearer <JWT>` untuk akun terdaftar.'
+          title: Authorization
+        description: 'Format: `Bearer <JWT>` untuk akun terdaftar.'
+      - name: X-Device-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          description: ID perangkat acak 16-128 karakter `[A-Za-z0-9_-]` untuk mode
+            anonim.
+          title: X-Device-Id
+        description: ID perangkat acak 16-128 karakter `[A-Za-z0-9_-]` untuk mode
+          anonim.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateJobRequest'
+      responses:
+        '202':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateJobResponse'
+        '404':
+          description: Hasil inspect tidak ditemukan atau kedaluwarsa.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Kuota download rolling 24 jam habis.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Queue Redis tidak tersedia.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/jobs/{job_id}:
+    get:
+      tags:
+      - Downloads
+      summary: Ambil status job unduhan dan signed URL media
+      description: 'Status: `queued` → `processing` → `completed` atau `failed`. Saat
+        `completed`, field `media` berisi daftar file dengan signed URL yang berlaku
+        singkat.'
+      operationId: get_job_v1_jobs__job_id__get
+      parameters:
+      - name: job_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Job Id
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          description: 'Format: `Bearer <JWT>` untuk akun terdaftar.'
+          title: Authorization
+        description: 'Format: `Bearer <JWT>` untuk akun terdaftar.'
+      - name: X-Device-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          description: ID perangkat acak 16-128 karakter `[A-Za-z0-9_-]` untuk mode
+            anonim.
+          title: X-Device-Id
+        description: ID perangkat acak 16-128 karakter `[A-Za-z0-9_-]` untuk mode
+          anonim.
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobResponse'
+        '404':
+          description: Job tidak ditemukan.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/media/{media_id}:
+    get:
+      tags:
+      - Media
+      summary: Unduh file media via signed URL
+      operationId: get_media_v1_media__media_id__get
+      parameters:
+      - name: media_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Media Id
+      - name: expires
+        in: query
+        required: true
+        schema:
+          type: integer
+          title: Expires
+      - name: signature
+        in: query
+        required: true
+        schema:
+          type: string
+          title: Signature
+      responses:
+        '200':
+          description: Binary file media.
+          content:
+            application/octet-stream: {}
+        '403':
+          description: Signed URL kedaluwarsa atau signature tidak valid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Media tidak tersedia atau sudah dibersihkan.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /v1/quota:
+    get:
+      tags:
+      - Downloads
+      summary: Cek kuota download rolling 24 jam
+      operationId: quota_v1_quota_get
+      parameters:
+      - name: authorization
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          description: 'Format: `Bearer <JWT>` untuk akun terdaftar.'
+          title: Authorization
+        description: 'Format: `Bearer <JWT>` untuk akun terdaftar.'
+      - name: X-Device-ID
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          description: ID perangkat acak 16-128 karakter `[A-Za-z0-9_-]` untuk mode
+            anonim.
+          title: X-Device-Id
+        description: ID perangkat acak 16-128 karakter `[A-Za-z0-9_-]` untuk mode
+          anonim.
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuotaResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+components:
+  schemas:
+    AuthResponse:
+      properties:
+        access_token:
+          type: string
+          title: Access Token
+        token_type:
+          type: string
+          title: Token Type
+          default: bearer
+        expires_in:
+          type: integer
+          title: Expires In
+        user:
+          $ref: '#/components/schemas/UserOut'
+      type: object
+      required:
+      - access_token
+      - expires_in
+      - user
+      title: AuthResponse
+    CreateJobRequest:
+      properties:
+        inspection_id:
+          type: string
+          maxLength: 64
+          minLength: 20
+          title: Inspection Id
+        height:
+          anyOf:
+          - type: integer
+            maximum: 2160.0
+            minimum: 144.0
+          - type: 'null'
+          title: Height
+      type: object
+      required:
+      - inspection_id
+      title: CreateJobRequest
+    CreateJobResponse:
+      properties:
+        job_id:
+          type: string
+          title: Job Id
+        status:
+          type: string
+          title: Status
+        poll_after_seconds:
+          type: integer
+          title: Poll After Seconds
+        quota:
+          $ref: '#/components/schemas/JobQuota'
+      type: object
+      required:
+      - job_id
+      - status
+      - poll_after_seconds
+      - quota
+      title: CreateJobResponse
+    ErrorResponse:
+      properties:
+        detail:
+          type: string
+          title: Detail
+      type: object
+      required:
+      - detail
+      title: ErrorResponse
+    GoogleLoginRequest:
+      properties:
+        credential:
+          type: string
+          maxLength: 10000
+          minLength: 20
+          title: Credential
+      type: object
+      required:
+      - credential
+      title: GoogleLoginRequest
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    HealthResponse:
+      properties:
+        status:
+          type: string
+          title: Status
+      type: object
+      required:
+      - status
+      title: HealthResponse
+    InspectLimits:
+      properties:
+        max_album_items:
+          type: integer
+          title: Max Album Items
+      type: object
+      required:
+      - max_album_items
+      title: InspectLimits
+    InspectMetadata:
+      properties:
+        platform:
+          type: string
+          title: Platform
+        title:
+          type: string
+          title: Title
+        is_video:
+          type: boolean
+          title: Is Video
+        is_album:
+          type: boolean
+          title: Is Album
+        qualities:
+          items:
+            type: integer
+          type: array
+          title: Qualities
+        item_count:
+          type: integer
+          title: Item Count
+        total_item_count:
+          type: integer
+          title: Total Item Count
+      type: object
+      required:
+      - platform
+      - title
+      - is_video
+      - is_album
+      - item_count
+      - total_item_count
+      title: InspectMetadata
+    InspectRequest:
+      properties:
+        url:
+          type: string
+          maxLength: 2048
+          minLength: 8
+          title: Url
+      type: object
+      required:
+      - url
+      title: InspectRequest
+    InspectResponse:
+      properties:
+        inspection_id:
+          type: string
+          title: Inspection Id
+        expires_in:
+          type: integer
+          title: Expires In
+        platform:
+          type: string
+          title: Platform
+        metadata:
+          $ref: '#/components/schemas/InspectMetadata'
+        limits:
+          $ref: '#/components/schemas/InspectLimits'
+        warning:
+          anyOf:
+          - $ref: '#/components/schemas/InspectWarning'
+          - type: 'null'
+      type: object
+      required:
+      - inspection_id
+      - expires_in
+      - platform
+      - metadata
+      - limits
+      title: InspectResponse
+    InspectWarning:
+      properties:
+        code:
+          type: string
+          title: Code
+        message:
+          type: string
+          title: Message
+        total_items:
+          type: integer
+          title: Total Items
+        included_items:
+          type: integer
+          title: Included Items
+      type: object
+      required:
+      - code
+      - message
+      - total_items
+      - included_items
+      title: InspectWarning
+    JobQuota:
+      properties:
+        used:
+          type: integer
+          title: Used
+        limit:
+          type: integer
+          title: Limit
+        window:
+          type: string
+          title: Window
+      type: object
+      required:
+      - used
+      - limit
+      - window
+      title: JobQuota
+    JobResponse:
+      properties:
+        job_id:
+          type: string
+          title: Job Id
+        status:
+          type: string
+          enum:
+          - queued
+          - processing
+          - completed
+          - failed
+          title: Status
+        platform:
+          type: string
+          title: Platform
+        title:
+          type: string
+          title: Title
+        created_at:
+          type: number
+          title: Created At
+        expires_at:
+          type: number
+          title: Expires At
+        error:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Error
+        media:
+          anyOf:
+          - items:
+              $ref: '#/components/schemas/MediaItem'
+            type: array
+          - type: 'null'
+          title: Media
+      type: object
+      required:
+      - job_id
+      - status
+      - platform
+      - title
+      - created_at
+      - expires_at
+      title: JobResponse
+    LoginRequest:
+      properties:
+        email:
+          type: string
+          format: email
+          title: Email
+        password:
+          type: string
+          maxLength: 256
+          minLength: 1
+          title: Password
+      type: object
+      required:
+      - email
+      - password
+      title: LoginRequest
+    MeResponse:
+      properties:
+        authenticated:
+          type: boolean
+          title: Authenticated
+        user:
+          anyOf:
+          - $ref: '#/components/schemas/UserOut'
+          - type: 'null'
+      type: object
+      required:
+      - authenticated
+      - user
+      title: MeResponse
+    MediaItem:
+      properties:
+        id:
+          type: string
+          title: Id
+        filename:
+          type: string
+          title: Filename
+        mime_type:
+          type: string
+          title: Mime Type
+        size_bytes:
+          type: integer
+          title: Size Bytes
+        url:
+          type: string
+          title: Url
+        url_expires_at:
+          type: integer
+          title: Url Expires At
+      type: object
+      required:
+      - id
+      - filename
+      - mime_type
+      - size_bytes
+      - url
+      - url_expires_at
+      title: MediaItem
+    QuotaResponse:
+      properties:
+        used:
+          type: integer
+          title: Used
+        limit:
+          type: integer
+          title: Limit
+        remaining:
+          type: integer
+          title: Remaining
+        window:
+          type: string
+          title: Window
+        resets_after_seconds:
+          type: integer
+          title: Resets After Seconds
+      type: object
+      required:
+      - used
+      - limit
+      - remaining
+      - window
+      - resets_after_seconds
+      title: QuotaResponse
+    RegisterRequest:
+      properties:
+        email:
+          type: string
+          format: email
+          title: Email
+        password:
+          type: string
+          maxLength: 256
+          minLength: 10
+          title: Password
+        display_name:
+          type: string
+          maxLength: 100
+          title: Display Name
+          default: ''
+      type: object
+      required:
+      - email
+      - password
+      title: RegisterRequest
+    UserOut:
+      properties:
+        id:
+          type: string
+          title: Id
+        email:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Email
+        display_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Display Name
+      type: object
+      required:
+      - id
+      - email
+      - display_name
+      title: UserOut
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+tags:
+- name: System
+  description: Status kesehatan layanan.
+- name: Auth
+  description: Registrasi, login email/password, login Google, dan profil.
+- name: Downloads
+  description: Inspect tautan, buat job unduhan, polling status, dan quota.
+- name: Media
+  description: Pengambilan file media melalui signed URL.
